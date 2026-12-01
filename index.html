@@ -563,6 +563,7 @@ const STOCK={hg:3,ss:4,b:1,w:1,b2:1,w2:1};   // 2. Real units on hand.
 const GA_ID='';                        // 3. Google Analytics 4 measurement ID, e.g. G-XXXXXXXXXX
 const ADS_ID='';                       //    Google Ads ID, e.g. AW-123456789
 const ADS_PURCHASE_LABEL='';           //    Google Ads conversion label for "Purchase"
+const GTAG_ID='GTM-NC7GMLQ3';          //    Google tag given by Google Ads (GTM-... or GT-...). Loads on every page.
 const FORM_ENDPOINT='https://formspree.io/f/mljbqela';                // 4. Where chat and contact messages are sent, e.g. https://formspree.io/f/xxxxxxx
 const ADMIN_HASH='';                   // 5. Optional. SHA-256 of your admin password (the Admin page generates it).
 /* PRODUCTS AND PRICES. p = price of the game. up = its price when it is added to an order that already holds another game
@@ -904,12 +905,12 @@ const _us=userSay;userSay=t=>{const q=CHIP_Q[t];if(q){pushMsg('u',esc(t));track(
 /* ======================= ANALYTICS ======================= */
 /* Google Analytics 4 + Google Ads (only loads once GA_ID or ADS_ID is set) */
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
-const GTAG=GA_ID||ADS_ID;let consent=LS.get('fs-consent');
+const GTAG=GTAG_ID||GA_ID||ADS_ID;let consent=LS.get('fs-consent');
 if(GTAG){gtag('consent','default',{ad_storage:consent==='no'?'denied':'granted',ad_user_data:consent==='no'?'denied':'granted',ad_personalization:consent==='no'?'denied':'granted',analytics_storage:consent==='no'?'denied':'granted'});
   gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
   if(consent==='yes')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
   gtag('js',new Date());if(GA_ID)gtag('config',GA_ID,{send_page_view:false});if(ADS_ID)gtag('config',ADS_ID);
-  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GTAG;document.head.appendChild(s);
+  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/'+(/^GTM-/.test(GTAG)?'gtm.js':'gtag/js')+'?id='+GTAG;document.head.appendChild(s);
   if(!consent)$('#cnsRoot').innerHTML=`<div class="cns" role="dialog" aria-label="Cookies"><span>We use cookies to measure visits and ads. No selling of data. <a href="#privacy">Privacy policy</a></span><div class="rowb"><button class="btn" data-cns="yes" style="min-height:40px;padding:0 18px;font-size:13px">OK</button><button class="mini" data-cns="no">Decline</button></div></div>`}
 $('#cnsRoot').addEventListener('click',e=>{const b=e.target.closest('[data-cns]');if(!b)return;consent=b.dataset.cns;LS.set('fs-consent',consent);const v=consent==='yes'?'granted':'denied';gtag('consent','update',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v});$('#cnsRoot').innerHTML=''});
 const ga=(n,p)=>{if(GTAG)gtag('event',n,p||{})};
