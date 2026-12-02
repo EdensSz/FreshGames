@@ -375,7 +375,7 @@ code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
       <h1 class="h">Press start, <em>all over again.</em></h1>
       <p class="lead">Original Pokémon cartridges for Nintendo DS: HeartGold, SoulSilver, Black, White, Black 2 and White 2. Found one by one, tested on our own consoles, save wiped clean.</p>
       <div class="cta"><a class="btn" href="#shop">Shop the cartridges · from $89</a><button class="btn g" data-go="#proof">How we check them</button></div>
-      <div class="proof"><span id="hstock"></span><span>Free tracked shipping</span><span>30-day money-back</span></div>
+      <div class="proof"><span id="hstock"></span><span>Free tracked shipping</span><span>Duties and customs paid</span></div>
     </div>
   </section>
   <div class="mq" aria-hidden="true"><div id="mq"></div></div>
@@ -961,8 +961,9 @@ let DB=null,UID=null,isAdmin=false,isOwner=false,admTab='setup',admData=null,adm
 const setRv=j=>{if(Array.isArray(j)){reviews=j.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));RV=j.slice();renderWall();render();if(view==='admin'&&admTab==='reviews'&&editing==null)renderAdmin()}};
 fetch('reviews.json').then(r=>r.ok?r.json():[]).then(j=>{if(!RVREMOTE)setRv(j)}).catch(()=>{});let RVREMOTE=false;
 if(TRACK_ENDPOINT&&!(window.claude&&claude.use)){let c=null;try{c=JSON.parse(SS.get('fs-rv')||'null')}catch(e){}
-  if(c&&Array.isArray(c.r)&&Date.now()-c.t<6e5){if(c.r.length){RVREMOTE=true;setRv(c.r)}}
-  else fetch(TRACK_ENDPOINT).then(r=>r.json()).then(j=>{if(j&&j.ok&&Array.isArray(j.reviews)){SS.set('fs-rv',JSON.stringify({t:Date.now(),r:j.reviews}));if(j.reviews.length){RVREMOTE=true;setRv(j.reviews)}}}).catch(()=>{})}
+  /* show the copy kept for this tab at once, then always ask the sheet for the current list */
+  if(c&&Array.isArray(c.r)&&c.r.length){RVREMOTE=true;setTimeout(()=>setRv(c.r),0)}
+  fetch(TRACK_ENDPOINT).then(r=>r.json()).then(j=>{if(j&&j.ok&&Array.isArray(j.reviews)){const same=c&&JSON.stringify(c.r)===JSON.stringify(j.reviews);SS.set('fs-rv',JSON.stringify({t:Date.now(),r:j.reviews}));if(j.reviews.length&&!same){RVREMOTE=true;setRv(j.reviews)}}}).catch(()=>{})}
 (async()=>{const [db,user]=await Promise.all([use('db'),use('user')]);if(!db||!user)return;DB=db;
   if(await user.canEdit()){isAdmin=true;T.adm=true;$('#admlink').hidden=false;if(view==='admin')renderAdmin()}isOwner=!!(await user.isOwner());
   UID=await user.id();if(!UID)return;
