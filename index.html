@@ -687,7 +687,15 @@ const rdate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')?new Date(d+'T12:00:00').toLocal
 const okImg=i=>typeof i==='string'&&(/^sheet:p[a-z0-9]{6,40}$/.test(i)||/^(https:\/\/[\w\-./%~]+|[\w\-./]+)\.(jpe?g|png|webp)$/i.test(i)&&!i.includes('..'));
 const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 function reviewHTML(r){const st=Math.max(1,Math.min(5,Math.round(+r.stars||5))),ph=(Array.isArray(r.photos)?r.photos:[]).filter(okImg);return `<div class="rc"><span class="stars" aria-label="${st} out of 5">${'★'.repeat(st)}${'☆'.repeat(5-st)}</span><p>${esc(r.text||'')}</p>${ph.length?`<div class="rph">${ph.map(i=>`<img ${i.startsWith('sheet:')?`data-ph="${i.slice(6)}" src="${BLANK}"`:`src="${esc(i)}"`} alt="Photo from ${esc(r.name||'a customer')}" loading="lazy" data-zoom>`).join('')}</div>`:''}<small>${[r.name,r.where,r.item,rdate(r.date),r.source].filter(Boolean).map(esc).join(' · ')}</small></div>`}
-function renderWall(){const h=reviews.length?`<div class="wsum"><b>${avg().toFixed(1)}</b><div><span class="stars">★★★★★</span><small>${reviews.length} review${reviews.length>1?'s':''}</small></div></div><div class="wgrid">${reviews.map(reviewHTML).join('')}</div>`:`<div class="wempty"><b>Our first reviews are on their way.</b>Every buyer gets an email after delivery to share how their cartridge plays. Their words will appear here, unedited.</div>`;$$('.rvw').forEach(e=>e.innerHTML=h)}
+/* Reviews: the home page shows them all; a product page shows only those about its games.
+   Reviews with photos always come first, then (on a product page) the version being viewed, then the most recent. */
+const rvPh=r=>(Array.isArray(r.photos)?r.photos:[]).some(okImg)?1:0;
+const rvKeys=r=>{const t=String(r.item||'').toLowerCase().split('+').map(x=>x.trim());return KEYS.filter(k=>t.includes(O[k].s.toLowerCase()))};
+const rvSort=(a,mine)=>a.slice().sort((x,y)=>(rvPh(y)-rvPh(x))||(mine?(rvKeys(y).some(k=>mine.includes(k))?1:0)-(rvKeys(x).some(k=>mine.includes(k))?1:0):0)||String(y.date||'').localeCompare(String(x.date||'')));
+const wallHTML=l=>`<div class="wsum"><b>${(l.reduce((a,r)=>a+(+r.stars||0),0)/l.length).toFixed(1)}</b><div><span class="stars">★★★★★</span><small>${l.length} review${l.length>1?'s':''}</small></div></div><div class="wgrid">${l.map(reviewHTML).join('')}</div>`;
+function renderWall(){const home=$('#v-home .rvw'),prod=$('#v-product .rvw');
+  if(home)home.innerHTML=reviews.length?wallHTML(rvSort(reviews)):`<div class="wempty"><b>Our first reviews are on their way.</b>Every buyer gets an email after delivery to share how their cartridge plays. Their words will appear here, unedited.</div>`;
+  if(prod){const fam=FAM[P(sel).fam].keys,l=reviews.filter(r=>rvKeys(r).some(k=>fam.includes(k)));prod.closest('section').hidden=!l.length;prod.innerHTML=l.length?wallHTML(rvSort(l,parts(sel))):''}}
 function card(k){const o=O[k],out=left(k)<=0;return `<article class="pc" style="--c:${o.c};--cs:${o.cs}"><a class="im" href="#${o.slug}" aria-label="${o.n}"><span class="badge">${out?'':lives(k)}${stockLabel(k)}</span><img src="${o.cut}" alt="${o.n} cartridge" loading="lazy" width="900" height="900"></a><div class="bd"><h3>${o.s}</h3><p class="sub">${o.tag}</p>${o.up?`<p class="deal">$${o.up} with another game</p>`:''}<div class="row"><span class="price num">$${o.p}</span><button class="btn" data-add="${k}" ${out?'disabled':''}>${out?'Sold out':'Add to bag'}</button></div></div></article>`}
 function catalogHTML(){return Object.values(FAM).map(f=>{const k=f.pack,x=P(k),out=left(k)<=0;return `<div class="fam"><div class="famh"><div><p class="k">${f.kick}</p><h3>${f.name}</h3></div><p class="l">${f.line}</p></div><div class="cards">${f.keys.map(card).join('')}<article class="pair"><a class="im" href="#${x.slug}" aria-label="${x.n}">${f.keys.map(g=>`<img src="${O[g].cut}" alt="" loading="lazy" width="900" height="900">`).join('')}</a><div class="bd"><p><span class="save">Pack · save $${x.was-x.p}</span></p><h3 class="h s">${x.n}</h3><p class="sub" style="color:var(--mut)">Both versions of the generation. Each one holds Pokémon the other doesn't.</p><div class="rowb" style="gap:14px"><span class="price num"><s>$${x.was}</s>$${x.p}</span><button class="btn" data-add="${k}" ${out?'disabled':''}>${out?'Sold out':'Add the pack'}</button></div></div></article></div></div>`}).join('')}
 
@@ -1071,7 +1079,8 @@ if(O[paidK]){const pend=(LS.get('fs-pending')||'').split('-').filter(k=>O[k]),go
   if(!LS.get(mark)){LS.set(mark,'1');const tid=Date.now().toString(36),items=got.map(k=>({item_id:k,item_name:O[k].n,price:O[k].p}));ga('purchase',{transaction_id:tid,currency:'USD',value:val,items});if(ADS_ID&&ADS_PURCHASE_LABEL)gtag('event','conversion',{send_to:ADS_ID+'/'+ADS_PURCHASE_LABEL,value:val,currency:'USD',transaction_id:tid});T.val=val;step('paid');track('paid',got.join('+')+' $'+val);setTimeout(flushR,300)}
   bag=[];saveBag();LS.set('fs-pending',null);try{history.replaceState(null,'',location.pathname+'#thanks')}catch(e){location.hash='thanks'}}
 /* ---------- boot ---------- */
-renderWall();render();count();route();
+{const r0=render;render=function(){r0();renderWall()}}   /* the product page's reviews follow the game being viewed */
+render();count();route();
 }
 </script>
 </body></html>
