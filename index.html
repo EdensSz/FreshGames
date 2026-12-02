@@ -177,7 +177,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .rc{break-inside:avoid;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px;font-size:14px}
 .stars{color:var(--ember);letter-spacing:1px}.rc p{margin:8px 0 12px}.rc small{color:var(--dim);font-size:12px}
 .wsum{display:flex;align-items:center;gap:14px;margin-bottom:20px}.wsum b{font:400 48px/1 var(--px)}.wsum small{display:block;color:var(--mut);font-size:12px}
-.rph{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}.rph img{width:76px;height:76px;object-fit:cover;border-radius:10px;cursor:zoom-in}.rph img.z{width:100%;height:auto;cursor:zoom-out}
+.rph{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}.rph img{width:76px;height:76px;object-fit:cover;border-radius:10px;cursor:zoom-in;background:rgba(226,232,255,.08)}.rph img.z{width:100%;height:auto;cursor:zoom-out}
 /* faq */
 .faq{display:grid;max-width:820px}
 .faq details{border-bottom:1px solid var(--line)}
@@ -567,7 +567,7 @@ const ADS_PURCHASE_LABEL='PAfYCPqhmcMdENz90KhF';           //    Google Ads conv
 const GTAG_ID='GTM-NC7GMLQ3';          //    Google tag given by Google Ads (GTM-... or GT-...). Loads on every page.
 const TRACK_ENDPOINT='https://script.google.com/macros/s/AKfycbx7YIdDMbgjNKsGinKzOUDZovj6XbfVnPy5CjLHWBYTjdshwo4wkOlhTkWC78dtLUIMwA/exec';               // 6. Web app URL of your Google Sheet script: stores visits, messages and reviews for the Admin page.
 const FORM_ENDPOINT='https://formspree.io/f/mljbqela';                // 4. Where chat and contact messages are sent, e.g. https://formspree.io/f/xxxxxxx
-const ADMIN_HASH='db0978e8d4ba51b12f9c7b137e87d9a03ba358c2f69fa6a9c8516f76a9cf195b';                   // 5. Optional. SHA-256 of your admin password (the Admin page generates it).
+const ADMIN_HASH='';                   // 5. Optional. SHA-256 of your admin password (the Admin page generates it).
 /* PRODUCTS AND PRICES. p = price of the game. up = its price when it is added to an order that already holds another game
    (leave it out for no discount). HeartGold and SoulSilver only drop when both are in the bag: see FAM.johto.pair.
    After changing a price here, change the matching price in Stripe too.
@@ -684,8 +684,9 @@ $('#checks').innerHTML=[['It boots','Powered on in our own DS, title screen to f
 const CONS=[['DS',1,0],['DS Lite',1,0],['DSi',1,1],['DSi XL',1,1],['3DS / 3DS XL',1,1],['2DS',1,1],['New 3DS / New 2DS XL',1,1],['Switch',0],['Game Boy Advance',0]];
 $('#chips').innerHTML=CONS.map((c,i)=>`<button class="chip" data-con="${i}" aria-pressed="false">${c[0]}</button>`).join('');
 const rdate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')?new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):(d||'');
-const okImg=i=>typeof i==='string'&&/^(https:\/\/[\w\-./%~]+|[\w\-./]+)\.(jpe?g|png|webp)$/i.test(i)&&!i.includes('..');
-function reviewHTML(r){const st=Math.max(1,Math.min(5,Math.round(+r.stars||5))),ph=(Array.isArray(r.photos)?r.photos:[]).filter(okImg);return `<div class="rc"><span class="stars" aria-label="${st} out of 5">${'★'.repeat(st)}${'☆'.repeat(5-st)}</span><p>${esc(r.text||'')}</p>${ph.length?`<div class="rph">${ph.map(i=>`<img src="${esc(i)}" alt="Photo from ${esc(r.name||'a customer')}" loading="lazy" data-zoom>`).join('')}</div>`:''}<small>${[r.name,r.where,r.item,rdate(r.date),r.source].filter(Boolean).map(esc).join(' · ')}</small></div>`}
+const okImg=i=>typeof i==='string'&&(/^sheet:p[a-z0-9]{6,40}$/.test(i)||/^(https:\/\/[\w\-./%~]+|[\w\-./]+)\.(jpe?g|png|webp)$/i.test(i)&&!i.includes('..'));
+const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+function reviewHTML(r){const st=Math.max(1,Math.min(5,Math.round(+r.stars||5))),ph=(Array.isArray(r.photos)?r.photos:[]).filter(okImg);return `<div class="rc"><span class="stars" aria-label="${st} out of 5">${'★'.repeat(st)}${'☆'.repeat(5-st)}</span><p>${esc(r.text||'')}</p>${ph.length?`<div class="rph">${ph.map(i=>`<img ${i.startsWith('sheet:')?`data-ph="${i.slice(6)}" src="${BLANK}"`:`src="${esc(i)}"`} alt="Photo from ${esc(r.name||'a customer')}" loading="lazy" data-zoom>`).join('')}</div>`:''}<small>${[r.name,r.where,r.item,rdate(r.date),r.source].filter(Boolean).map(esc).join(' · ')}</small></div>`}
 function renderWall(){const h=reviews.length?`<div class="wsum"><b>${avg().toFixed(1)}</b><div><span class="stars">★★★★★</span><small>${reviews.length} review${reviews.length>1?'s':''}</small></div></div><div class="wgrid">${reviews.map(reviewHTML).join('')}</div>`:`<div class="wempty"><b>Our first reviews are on their way.</b>Every buyer gets an email after delivery to share how their cartridge plays. Their words will appear here, unedited.</div>`;$$('.rvw').forEach(e=>e.innerHTML=h)}
 function card(k){const o=O[k],out=left(k)<=0;return `<article class="pc" style="--c:${o.c};--cs:${o.cs}"><a class="im" href="#${o.slug}" aria-label="${o.n}"><span class="badge">${out?'':lives(k)}${stockLabel(k)}</span><img src="${o.cut}" alt="${o.n} cartridge" loading="lazy" width="900" height="900"></a><div class="bd"><h3>${o.s}</h3><p class="sub">${o.tag}</p>${o.up?`<p class="deal">$${o.up} with another game</p>`:''}<div class="row"><span class="price num">$${o.p}</span><button class="btn" data-add="${k}" ${out?'disabled':''}>${out?'Sold out':'Add to bag'}</button></div></div></article>`}
 function catalogHTML(){return Object.values(FAM).map(f=>{const k=f.pack,x=P(k),out=left(k)<=0;return `<div class="fam"><div class="famh"><div><p class="k">${f.kick}</p><h3>${f.name}</h3></div><p class="l">${f.line}</p></div><div class="cards">${f.keys.map(card).join('')}<article class="pair"><a class="im" href="#${x.slug}" aria-label="${x.n}">${f.keys.map(g=>`<img src="${O[g].cut}" alt="" loading="lazy" width="900" height="900">`).join('')}</a><div class="bd"><p><span class="save">Pack · save $${x.was-x.p}</span></p><h3 class="h s">${x.n}</h3><p class="sub" style="color:var(--mut)">Both versions of the generation. Each one holds Pokémon the other doesn't.</p><div class="rowb" style="gap:14px"><span class="price num"><s>$${x.was}</s>$${x.p}</span><button class="btn" data-add="${k}" ${out?'disabled':''}>${out?'Sold out':'Add the pack'}</button></div></div></article></div></div>`}).join('')}
@@ -942,6 +943,14 @@ const REMOTE=()=>!!TRACK_ENDPOINT&&!BOT&&!(window.claude&&claude.use);
 function flushR(beacon){SS.set('fs-t',JSON.stringify({sid:T.sid,t0:T.t0,last:Date.now(),ev:T.ev,steps:T.steps,val:T.val,meta:T.meta}));
   if(!REMOTE()||!T.dirtyR)return;T.dirtyR=false;const b=JSON.stringify({a:'s',sid:T.sid,...snap()});
   try{if(beacon===true&&navigator.sendBeacon&&navigator.sendBeacon(TRACK_ENDPOINT,b))return;fetch(TRACK_ENDPOINT,{method:'POST',mode:'no-cors',body:b,keepalive:b.length<60000}).catch(()=>{})}catch(e){}}
+/* review photos kept in the Google Sheet: fetched once each, then shown */
+const PHC={},IMGRE=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+const phLoad=id=>PHC[id]||(PHC[id]=fetch(TRACK_ENDPOINT+'?p='+id).then(r=>r.json()).then(j=>j&&j.ok&&IMGRE.test(j.data)?j.data:''));
+if(TRACK_ENDPOINT&&'MutationObserver'in window){const hyd=()=>document.querySelectorAll('img[data-ph]:not([data-phd])').forEach(im=>{im.dataset.phd='1';phLoad(im.dataset.ph).then(d=>{if(d)im.src=d}).catch(()=>{})});
+  new MutationObserver(hyd).observe(document.body,{childList:true,subtree:true})}
+const shrink=f=>new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);im.onerror=()=>{URL.revokeObjectURL(u);rej()};
+  im.onload=()=>{let m=900,q=.76,out='';for(;;){const k=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<300000||m<=450)break;m-=150;q=.7}URL.revokeObjectURL(u);res(out)};im.src=u});
 async function api(o){const r=await fetch(TRACK_ENDPOINT,{method:'POST',body:JSON.stringify(o)});return r.json()}
 setInterval(flush,5000);setInterval(flushR,12000);setTimeout(flushR,2500);
 addEventListener('visibilitychange',()=>{if(document.hidden){flush();flushR(true)}});addEventListener('pagehide',()=>flushR(true));
@@ -998,6 +1007,7 @@ function reviewsHTML(){const r=editing!=null?RV[editing]||{}:{},today=new Date()
   <label>What they bought<select id="rv-item">${[...KEYS.map(k=>O[k].s),'HeartGold + SoulSilver','Two games'].map(n=>`<option ${r.item===n?'selected':''}>${n}</option>`).join('')}</select></label><label>Where it was left (optional)<input id="rv-source" maxlength="40" placeholder="Email, eBay, Instagram…" value="${esc(r.source||'')}"></label>
   <label class="full">Their words<textarea id="rv-text" required maxlength="1200">${esc(r.text||'')}</textarea></label>
   <label class="full">Photos, comma separated: full https links, or files uploaded to a <code>reviews/</code> folder next to index.html<input id="rv-photos" placeholder="reviews/jake-1.jpg, reviews/jake-2.jpg" value="${esc((r.photos||[]).join(', '))}"></label>
+  ${admKey?`<div class="rowb full"><label class="mini" style="cursor:pointer">Upload photos<input type="file" id="rv-file" accept="image/*" multiple hidden></label><span class="sm" id="rv-upmsg">Up to 4 photos per review. They are resized, then stored in your Google Sheet.</span></div>`:''}
   <div class="rowb full"><button class="btn" type="submit">${editing!=null?'Save changes':'Add to the list'}</button>${editing!=null?'<button type="button" class="mini" data-adm="cancel">Cancel</button>':''}</div></form></div>
   <div class="card"><b>Reviews in the list (${RV.length})</b>${RV.map((x,i)=>`<div>${reviewHTML(x)}<div class="rowb"><button class="mini" data-adm="edit" data-i="${i}">Edit</button><button class="mini d" data-adm="del" data-i="${i}">Delete</button></div></div>`).join('')||'<p class="sm">None yet.</p>'}</div>
   ${admKey?`<div class="card"><b>Publish to the site</b><p class="sm">Puts the list above live on the home page and the product pages, within about two minutes.</p><div class="rowb"><button class="btn" data-adm="pubrv">Publish ${RV.length} review${RV.length===1?'':'s'}</button><span class="sm">${esc(admMsg)}</span></div></div>`:''}
@@ -1023,6 +1033,10 @@ $('#adm').addEventListener('click',async e=>{const b=e.target.closest('[data-adm
   else if(a==='cancel'){editing=null;renderAdmin()}
   else if(a==='del'){RV.splice(i,1);editing=null;renderAdmin()}
   else if(a==='copyrv'){copyText($('#rv-out').value,b,()=>$('#rv-out').select())}});
+$('#adm').addEventListener('change',async e=>{if(e.target.id!=='rv-file')return;const inp=$('#rv-photos'),msg=$('#rv-upmsg'),have=inp.value.split(',').map(s=>s.trim()).filter(Boolean),files=[...e.target.files].slice(0,Math.max(0,4-have.length));
+  if(!files.length){msg.textContent='A review holds 4 photos at most.';return}let done=0;
+  for(const f of files){msg.textContent=`Uploading ${done+1} of ${files.length}…`;try{const r=await api({a:'ph',k:admKey,data:await shrink(f)});if(!r.ok)throw 0;have.push('sheet:'+r.id);inp.value=have.join(', ');done++}catch(_){msg.textContent=`Could not upload ${f.name}. Try a JPG or PNG.`;e.target.value='';return}}
+  e.target.value='';msg.textContent=`${done} photo${done===1?'':'s'} added. Save the review, then publish.`});
 $('#adm').addEventListener('submit',async e=>{e.preventDefault();
   if(e.target.id==='pwf'){const v=$('#pw').value,msg=$('#pw-msg');
     if(LIVEADM()){msg.textContent='Checking…';try{const r=await api({a:'login',k:v});if(r.ok){unlocked=true;admKey=v;LS.set('fs-adm','1');T.adm=true;T.dirtyR=true;flushR();admTab='insights';renderAdmin();$('#adm [data-adm="load"]')?.click()}else msg.textContent='Wrong password.'}catch(_){msg.textContent='Could not reach the server. Try again.'}return}
