@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><script>if(!location.hash)history.replaceState(null,"",location.pathname+location.search+"#white")</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Original Pokémon White cartridge for Nintendo DS, authentic US release. Tested on real hardware, save wiped clean. $139, free tracked shipping to the US, duties paid."><meta name="theme-color" content="#0a0c16"><link rel="canonical" href="https://freshsavegame.com/white"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Crect width='10' height='10' fill='%230a0c16'/%3E%3Cpath fill='%23ffb84d' fill-rule='evenodd' d='M1 1h6v1h1v1h1v6H1zM3 2v2h3V2zM3 6v2h4V6z'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="media/w-cut.webp" fetchpriority="high">
+<link rel="preload" as="image" href="media/w-front.webp" fetchpriority="high">
 <meta property="og:type" content="website"><meta property="og:title" content="Pokémon White for Nintendo DS · Original US cartridge · Fresh Save"><meta property="og:description" content="Original Pokémon White cartridge for Nintendo DS, authentic US release. Tested on real hardware, save wiped clean. $139, free tracked shipping to the US, duties paid."><meta property="og:image" content="https://freshsavegame.com/media/pair-front.webp"><meta property="og:url" content="https://freshsavegame.com/white">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Pokémon White for Nintendo DS · Original US cartridge · Fresh Save</title></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -358,6 +358,16 @@ code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
 .chf button{all:unset;cursor:pointer;text-align:center;font:700 13px var(--disp);background:var(--accbg);color:var(--ink);border-radius:10px;padding:11px}
 .err{color:var(--red);font-size:12px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}.mq div{flex-wrap:wrap;width:auto;justify-content:center}.mq span+span{display:none}}
+.pstage{position:relative;isolation:isolate;padding-top:calc(var(--hh) + env(safe-area-inset-top,0px) + clamp(10px,2vw,22px));padding-bottom:clamp(8px,2vw,20px)}
+.pstage>.wrap{position:relative;z-index:1}
+.pstage .pdp{margin-top:0}
+.pbg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.pbg .hv{position:absolute;inset:0;max-height:none;aspect-ratio:auto;height:100%;opacity:.58}
+.pbg .hv.cut{opacity:1}
+.pbg .cuth{display:none}
+.pbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,22,.55) 0,rgba(10,12,22,.25) 30%,rgba(10,12,22,.55) 70%,var(--bg) 100%)}
+@media(min-width:900px){.pbg::after{background:linear-gradient(90deg,rgba(10,12,22,.35) 0,rgba(10,12,22,.15) 45%,rgba(10,12,22,.7) 100%),linear-gradient(180deg,rgba(10,12,22,.5) 0,transparent 25%,transparent 70%,var(--bg) 100%)}}
+@media(max-width:899px){.pstage .gtrack{aspect-ratio:auto;height:min(44svh,76vw)}}
 </style>
 
 <header class="hdr" id="hdr"><div class="hin">
@@ -428,8 +438,8 @@ code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
 </div></main>
 
 <main class="view" id="v-product" hidden>
-  <section class="hero ph"><div class="hv" id="hv2"><picture class="hvp"><source media="(min-width: 861px)" srcset="media/poster-d.webp"><img src="media/poster-m.webp" alt="" width="720" height="796" decoding="async" loading="lazy"></picture><div class="cuth" id="cuth"></div></div><div class="hc wrap" id="phc"></div></section>
-  <div class="wrap"><div class="pdp"><div class="gal" id="gal"></div><div class="bb" id="bb"></div></div></div>
+  <section class="pstage"><div class="pbg" aria-hidden="true"><div class="hv" id="hv2"><picture class="hvp"><source media="(min-width: 861px)" srcset="media/poster-d.webp"><img src="media/poster-m.webp" alt="" width="720" height="796" decoding="async" loading="lazy"></picture><div class="cuth" id="cuth"></div></div></div><div class="hc" id="phc" hidden></div>
+  <div class="wrap"><div class="pdp"><div class="gal" id="gal"></div><div class="bb" id="bb"></div></div></div></section>
   <section class="wrap" style="padding-top:clamp(40px,7vw,80px)"><div class="sechead"><p class="k">Also on the shelf</p><h2 class="h s">Add a second game, <em>pay less.</em></h2></div><div class="more" id="more"></div></section>
   <section class="sec wrap" id="realph">
     <div class="sechead" data-r><p class="k">Up close</p><h2 class="h s">What an original <em>looks like.</em></h2><p class="lead">Label, shell and contacts, and what to check on each.</p></div>
@@ -717,7 +727,7 @@ function render(){
   const gt=$('#gt');gt.addEventListener('scroll',()=>{const i=Math.round(gt.scrollLeft/gt.clientWidth);$$('.gdots i').forEach((d,j)=>d.classList.toggle('on',j===i));$$('.gth button').forEach((b,j)=>b.setAttribute('aria-current',j===i))},{passive:true});
   gt.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();gt.scrollBy({left:(e.key==='ArrowRight'?1:-1)*gt.clientWidth,behavior:'smooth'})}});
   const two=!!PACK[sel];
-  $('#bb').innerHTML=`<p class="crumb"><a href="#home">Home</a> / <a href="#shop">Shop</a> / ${f.kick}</p><h2 class="t">${o.n}</h2><p><button class="rvl" data-go=".rvw">${rvLabel()}</button></p>
+  $('#bb').innerHTML=`<p class="crumb"><a href="#home">Home</a> / <a href="#shop">Shop</a> / ${f.kick}</p><h1 class="t">${o.n}</h1><p><button class="rvl" data-go=".rvw">${rvLabel()}</button></p>
   <p class="lead">Original US Nintendo DS ${two?'cartridges':'cartridge'}, tested on our own consoles and restored by hand. ${f.lock?'Plays on DS and DS Lite, and on DSi, 3DS and 2DS consoles from the Americas.':'Plays on any DS or 3DS family console.'}</p>
   <div class="opts" role="group" aria-label="Choose your version">${opts.map(k=>{const x=P(k);return `<button class="opt" data-o="${k}" aria-pressed="${k===sel}"><i></i><span>${PACK[k]?`Both versions<span class="save">Save $${x.was-x.p}</span>`:x.s}<small>${x.d} · ${stockLabel(k)}</small></span><b>${x.was?`<s>$${x.was}</s>`:''}$${x.p}</b></button>`}).join('')}</div>
   <div class="prow"><span class="price num">$${o.p}</span><span class="stock ${out?'out':''}">${out?'':lives(sel)}${stockLabel(sel)}</span></div>
@@ -1063,7 +1073,7 @@ $('#adm').addEventListener('submit',async e=>{e.preventDefault();
 /* ---------- chrome ---------- */
 let view='home';const depth={};
 function updBar(){const y=scrollY,open=$('#bagRoot').innerHTML||$('#menuRoot').innerHTML;let on=false;
-  if(view==='product'){const b=$('[data-main]');if(b){const r=b.getBoundingClientRect();on=r.bottom<60||(r.top>innerHeight&&y>200)}}
+  if(view==='product'){const b=$('[data-main]');if(b){const r=b.getBoundingClientRect();on=r.bottom<60||(r.top>innerHeight&&(y>200||innerWidth<=860))}}
   on=on&&!open;$('#bar').classList.toggle('on',on);document.documentElement.style.setProperty('--pb',on&&innerWidth<=860?'70px':'0px');
   $('#hdr').classList.toggle('s',y>20||!['home','product'].includes(view));
   const dep=Math.round((y+innerHeight)/document.documentElement.scrollHeight*4)*25;if(dep>(depth[view]||25)){depth[view]=dep;track('scroll',view+' '+dep+'%')}}
