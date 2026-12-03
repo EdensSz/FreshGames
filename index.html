@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Original Pokémon cartridges for Nintendo DS: HeartGold, SoulSilver, Black, White, Black 2 and White 2. Tested on real hardware, save wiped clean, free tracked shipping, duties paid."><meta name="theme-color" content="#0a0c16"><link rel="canonical" href="https://freshsavegame.com/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Crect width='10' height='10' fill='%230a0c16'/%3E%3Cpath fill='%23ffb84d' fill-rule='evenodd' d='M1 1h6v1h1v1h1v6H1zM3 2v2h3V2zM3 6v2h4V6z'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="media/poster-m.webp" media="(max-width: 860px)" fetchpriority="high"><link rel="preload" as="image" href="media/poster-d.webp" media="(min-width: 861px)" fetchpriority="high">
 <meta property="og:type" content="website"><meta property="og:title" content="Fresh Save · Original Pokémon cartridges for Nintendo DS"><meta property="og:description" content="Original Pokémon cartridges for Nintendo DS: HeartGold, SoulSilver, Black, White, Black 2 and White 2. Tested on real hardware, save wiped clean, free tracked shipping, duties paid."><meta property="og:image" content="https://freshsavegame.com/media/pair-front.webp"><meta property="og:url" content="https://freshsavegame.com/">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Fresh Save · Original Pokémon cartridges for Nintendo DS</title><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Fresh Save", "url": "https://freshsavegame.com/", "email": "contact@freshsavegame.com", "description": "Original Pokémon cartridges for Nintendo DS: HeartGold, SoulSilver, Black, White, Black 2 and White 2. Tested on real hardware, save wiped clean, free tracked shipping, duties paid.", "makesOffer": [{"@type": "Offer", "name": "Pokémon HeartGold (Nintendo DS)", "price": "89.00", "priceCurrency": "USD", "itemCondition": "https://schema.org/UsedCondition", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Pokémon SoulSilver (Nintendo DS)", "price": "89.00", "priceCurrency": "USD", "itemCondition": "https://schema.org/UsedCondition", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Pokémon Black (Nintendo DS)", "price": "139.00", "priceCurrency": "USD", "itemCondition": "https://schema.org/UsedCondition", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Pokémon White (Nintendo DS)", "price": "139.00", "priceCurrency": "USD", "itemCondition": "https://schema.org/UsedCondition", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Pokémon Black 2 (Nintendo DS)", "price": "149.00", "priceCurrency": "USD", "itemCondition": "https://schema.org/UsedCondition", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Pokémon White 2 (Nintendo DS)", "price": "149.00", "priceCurrency": "USD", "itemCondition": "https://schema.org/UsedCondition", "availability": "https://schema.org/InStock"}]}</script></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -68,7 +69,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .menu a:nth-child(2){animation-delay:.04s}.menu a:nth-child(3){animation-delay:.08s}.menu a:nth-child(4){animation-delay:.12s}
 .menu p{margin-top:auto;padding-top:20px;color:var(--mut);font-size:13px}
 @keyframes fade{from{opacity:0}}@keyframes up{from{opacity:0;transform:translateY(14px)}}
-.view{animation:vin .45s cubic-bezier(.2,.7,.2,1)}
+.nav .view{animation:vin .45s cubic-bezier(.2,.7,.2,1)}
 @keyframes vin{from{opacity:0;transform:translateY(12px)}}
 .pt{padding-top:calc(var(--hh) + env(safe-area-inset-top,0px) + clamp(22px,4vw,48px))}
 .rev{opacity:0;transform:translateY(20px)}
@@ -76,7 +77,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* hero (video) */
 .hero{position:relative;background:var(--bg);overflow:hidden}
 .hv{position:relative;aspect-ratio:720/796;max-height:74svh;width:100%;overflow:hidden;background:#3a2412 center/cover}
-.hv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hv video,.hvp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hv.cut .hvp{display:none}
 .hv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,12,22,.55) 0,transparent 16%,transparent 58%,var(--bg) 100%),repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px)}
 .hc{position:relative;z-index:2;margin-top:-88px;padding-bottom:30px;display:grid;gap:14px}
 .hero h1{font-size:clamp(38px,7vw,88px);max-width:10em}
@@ -369,7 +370,7 @@ code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
 
 <main class="view" id="v-home">
   <section class="hero">
-    <div class="hv" id="hv1"></div>
+    <div class="hv" id="hv1"><picture class="hvp"><source media="(min-width: 861px)" srcset="media/poster-d.webp"><img src="media/poster-m.webp" alt="" width="720" height="796" decoding="async" fetchpriority="high" loading="lazy"></picture></div>
     <div class="hc wrap">
       <p class="k">Original US cartridges · Nintendo DS</p>
       <h1 class="h">Press start, <em>all over again.</em></h1>
@@ -427,7 +428,7 @@ code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
 </div></main>
 
 <main class="view" id="v-product" hidden>
-  <section class="hero ph"><div class="hv" id="hv2"><div class="cuth" id="cuth"></div></div><div class="hc wrap" id="phc"></div></section>
+  <section class="hero ph"><div class="hv" id="hv2"><picture class="hvp"><source media="(min-width: 861px)" srcset="media/poster-d.webp"><img src="media/poster-m.webp" alt="" width="720" height="796" decoding="async" loading="lazy"></picture><div class="cuth" id="cuth"></div></div><div class="hc wrap" id="phc"></div></section>
   <div class="wrap"><div class="pdp"><div class="gal" id="gal"></div><div class="bb" id="bb"></div></div></div>
   <section class="wrap" style="padding-top:clamp(40px,7vw,80px)"><div class="sechead"><p class="k">Also on the shelf</p><h2 class="h s">Add a second game, <em>pay less.</em></h2></div><div class="more" id="more"></div></section>
   <section class="sec wrap" id="realph">
@@ -523,7 +524,7 @@ code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
 <li><strong>Messages.</strong> If you write to us through the chat or the contact form, we receive your email address and your message, and use them only to answer you.</li>
 <li><strong>Our own visit log.</strong> To understand what helps or blocks our visitors, the shop keeps a first-party log of each visit: the pages opened, the buttons used, the questions typed to our automated helper, the type of device and browser, the screen size, the language, the time zone and the site or ad that brought you here. It does not record your name, your email address or your IP address, and it is never used to advertise to you on other sites.</li>
 <li><strong>Usage data.</strong> With Google Analytics and Google Ads, we measure which pages are visited, which buttons are used and whether an ad led to a purchase. This uses cookies and similar identifiers. It does not tell us who you are.</li></ul>
-<h2>Cookies and local storage</h2><p>The shop itself works without cookies. Measurement and advertising cookies from Google are set only where the law allows it, and you can decline them in the cookie notice. Your bag is remembered in your browser's local storage and never leaves your device. A random visitor number is also kept in local storage so that our visit log can tell a first visit from a return visit; it is deleted if you decline in the cookie notice.</p>
+<h2>Cookies and local storage</h2><p>The shop itself works without cookies. To measure visits and whether an ad led to a purchase, Google's measurement and advertising cookies are set for visitors outside the European Economic Area, the United Kingdom and Switzerland. They are never set for visitors inside those countries, and they are never used to personalise the ads you see on other sites. You can block or delete cookies in your browser settings at any time, and the shop works the same. Your bag is remembered in your browser's local storage and never leaves your device. A random visitor number is also kept in local storage so that our visit log can tell a first visit from a return visit; clearing your browser data removes it.</p>
 <h2>Who we share data with</h2><p>Only the providers we need to run the shop: Stripe (payments), our shipping carrier (delivery), our email and form provider (messages), and Google (measurement, advertising and the private Google Sheet that stores our visit log and messages). We never sell your personal data.</p>
 <h2>How long we keep it</h2><p>Order records are kept for as long as accounting and tax law requires. Messages are kept for up to two years. Our visit log is kept for up to one year. Analytics data is kept according to Google's standard retention settings.</p>
 <h2>Your rights</h2><p>You can ask us for a copy of your personal data, ask us to correct or delete it, or object to its use, by writing to <a href="mailto:contact@freshsavegame.com">contact@freshsavegame.com</a>. We answer within 30 days. If you live in the European Economic Area or the United Kingdom you can also lodge a complaint with your data protection authority. If you live in California, you have the right to know, delete and opt out of the sale or sharing of personal information; we do not sell personal information.</p>
@@ -645,10 +646,16 @@ let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add
 
 /* ---------- hero video ---------- */
 const PH=matchMedia('(max-width: 860px)').matches,VSRC=PH?'media/hero-m.mp4':'media/hero-d.mp4',VPOSTER=PH?'media/poster-m.webp':'media/poster-d.webp';
-function video(host,start){host.style.backgroundImage=`url(${VPOSTER})`;if(reduceM)return;
-  const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.poster=VPOSTER;v.src=VSRC;v.setAttribute('aria-hidden','true');
+/* The poster shows at once; the film is fetched only after the page has finished loading, only for a hero that is on screen,
+   and never on Save-Data or 2G/3G connections. Visitors who leave fast no longer download it. */
+const NC=navigator.connection,SLOW=!!(NC&&(NC.saveData||/(^|-)(2g|3g)$/.test(NC.effectiveType||'')));
+let LOADED=document.readyState==='complete';addEventListener('load',()=>setTimeout(()=>{LOADED=true;document.dispatchEvent(new Event('fs-loaded'))},400),{once:true});
+function video(host,start){host.style.backgroundImage=`url(${VPOSTER})`;if(reduceM||SLOW)return null;
+  const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='none';v.poster=VPOSTER;v.setAttribute('aria-hidden','true');
   v.addEventListener('loadedmetadata',()=>{if(start)try{v.currentTime=start}catch(e){}});
-  new IntersectionObserver(e=>{e[0].isIntersecting&&!host.closest('[hidden]')&&!host.classList.contains('cut')?v.play().catch(()=>{}):v.pause()},{threshold:.1}).observe(host);
+  let vis=false;const go=()=>{if(!vis||!LOADED)return;if(!v.src){v.preload='auto';v.src=VSRC}v.play().catch(()=>{})};
+  document.addEventListener('fs-loaded',go);
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting&&!host.closest('[hidden]')&&!host.classList.contains('cut');vis?go():v.pause()},{threshold:.1}).observe(host);
   host.appendChild(v);return v}
 video($('#hv1'),0);const pv=video($('#hv2'),0);
 if(pv)pv.addEventListener('loadedmetadata',()=>{if(sel==='ss')try{pv.currentTime=pv.duration*.5}catch(e){}});
@@ -670,7 +677,7 @@ const FAQ=[
  ['What condition are they in?','Pre-owned and cleaned by hand. Expect the light wear of a game that has been played: small marks on the shell or label. Contacts are cleaned and every cartridge is tested.',0,1],
  ['Why is there so little stock?','We don\'t buy in bulk. Each cartridge is found on its own, so the number you see is the number we have.'],
  ['How do I pay?','Checkout is handled by Stripe. We never see or store your card details.'],
- ['Do you use cookies?','Only to measure visits and the performance of our ads, through Google Analytics. You can decline them and the shop works the same. Details are in our privacy policy.']
+ ['Do you use cookies?','Only to measure visits and whether our ads lead to a purchase, through Google. They are never set for visitors in Europe, and we never use them to show you ads elsewhere. Details are in our privacy policy.']
 ];
 const faqHTML=l=>l.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 $('#faqHome').innerHTML=faqHTML(FAQ.filter(f=>f[2]));$('#faqShop').innerHTML=faqHTML(FAQ.filter(f=>f[3]));$('#faqAll').innerHTML=faqHTML(FAQ);
@@ -720,7 +727,7 @@ function render(){
   <div class="eta">${I.truck}<div><b>Free shipping. Arrives ${eta()}.</b><small>Order today. Tracking is emailed the moment it ships.</small></div></div>
   <ul class="trust"><li>${I.check}Booted, saved and reloaded on our own DS</li><li>${I.check}Free shipping, duties and customs paid</li><li>${I.check}All sales are final: no returns or refunds</li><li>${I.check}Secure checkout with Stripe. We never see your card.</li><li>${I.check}Ships in a hard case inside a padded mailer</li></ul>`;
   $('#phc').innerHTML=`<div><p class="k">${f.kick} · Nintendo DS</p><h1 class="h" style="margin-top:10px">${o.n}</h1></div><div class="r"><span class="price num">$${o.p}</span><button class="btn" data-add="${sel}" ${out?'disabled':''}>${out?'Sold out':'Add to bag'}</button></div>`;
-  const hv=$('#hv2');hv.classList.toggle('cut',!f.video);$('#cuth').innerHTML=f.video?'':parts(sel).map(g=>`<img src="${O[g].cut}" alt="" width="900" height="900">`).join('');
+  const hv=$('#hv2');hv.classList.toggle('cut',!f.video);$('#cuth').innerHTML=f.video?'':parts(sel).map(g=>`<img src="${O[g].cut}" alt="" width="900" height="900" loading="lazy" decoding="async">`).join('');
   if(pv){if(!f.video)pv.pause();else if(view==='product'){pv.play().catch(()=>{});if(pv.duration&&render.last!==sel)try{pv.currentTime=sel==='ss'?pv.duration*.5:0}catch(e){}}}render.last=sel;
   $('#spec').innerHTML=[['Game',o.n],['Platform','Nintendo DS'],['Region',f.region],['Game ID',o.id],['Language','English'],['Released',f.rel+' in North America'],['Save','One file, on flash memory. No battery.'],['Condition','Pre-owned, tested, cleaned, save reset'],['Included',`${two?'Two cartridges':'One cartridge'} in a hard protective case`],['Not included',f.not]].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('');
   const mine=parts(sel),base=total(mine);
@@ -918,12 +925,12 @@ const _us=userSay;userSay=t=>{const q=CHIP_Q[t];if(q){pushMsg('u',esc(t));track(
 /* Google Analytics 4 + Google Ads (only loads once GA_ID or ADS_ID is set) */
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 const GTAG=GTAG_ID||GA_ID||ADS_ID;let consent=LS.get('fs-consent');
-if(GTAG){gtag('consent','default',{ad_storage:consent==='no'?'denied':'granted',ad_user_data:consent==='no'?'denied':'granted',ad_personalization:consent==='no'?'denied':'granted',analytics_storage:consent==='no'?'denied':'granted'});
+if(GTAG){gtag('consent','default',{ad_storage:consent==='no'?'denied':'granted',ad_user_data:consent==='no'?'denied':'granted',ad_personalization:'denied',analytics_storage:consent==='no'?'denied':'granted'});
   gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
-  if(consent==='yes')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
   gtag('js',new Date());if(GA_ID)gtag('config',GA_ID,{send_page_view:false});if(ADS_ID)gtag('config',ADS_ID);
-  [GTAG_ID,ADS_ID||GA_ID].filter((x,i,a)=>x&&a.indexOf(x)===i).forEach(id=>{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/'+(/^GTM-/.test(id)?'gtm.js':'gtag/js')+'?id='+id;document.head.appendChild(s)});
-  if(!consent)$('#cnsRoot').innerHTML=`<div class="cns" role="dialog" aria-label="Cookies"><span>We use cookies to measure visits and ads. No selling of data. <a href="#privacy">Privacy policy</a></span><div class="rowb"><button class="btn" data-cns="yes" style="min-height:40px;padding:0 18px;font-size:13px">OK</button><button class="mini" data-cns="no">Decline</button></div></div>`}
+  const tags=()=>[GTAG_ID,ADS_ID||GA_ID].filter((x,i,a)=>x&&a.indexOf(x)===i).forEach(id=>{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/'+(/^GTM-/.test(id)?'gtm.js':'gtag/js')+'?id='+id;document.head.appendChild(s)});
+  if(/[?&]paid=/.test(location.search)||document.readyState==='complete')tags();else addEventListener('load',()=>setTimeout(tags,300),{once:true});
+}
 $('#cnsRoot').addEventListener('click',e=>{const b=e.target.closest('[data-cns]');if(!b)return;consent=b.dataset.cns;LS.set('fs-consent',consent);const v=consent==='yes'?'granted':'denied';gtag('consent','update',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v});if(consent==='no'){LS.set('fs-vid',null);LS.set('fs-vn',null);delete T.meta.vid;delete T.meta.n;T.dirtyR=true}$('#cnsRoot').innerHTML=''});
 const ga=(n,p)=>{if(GTAG)gtag('event',n,p||{})};
 /* first-party visit log. On the live site it is sent to the owner's Google Sheet (TRACK_ENDPOINT);
@@ -961,7 +968,7 @@ const shrink=f=>new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectU
     const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<300000||m<=450)break;m-=150;q=.7}URL.revokeObjectURL(u);res(out)};im.src=u});
 async function api(o){const r=await fetch(TRACK_ENDPOINT,{method:'POST',body:JSON.stringify(o)});return r.json()}
 setInterval(flush,5000);setInterval(flushR,12000);setTimeout(flushR,2500);
-addEventListener('visibilitychange',()=>{if(document.hidden){flush();flushR(true)}});addEventListener('pagehide',()=>flushR(true));
+addEventListener('visibilitychange',()=>{if(document.hidden){flush();T.dirtyR=true;flushR(true)}});addEventListener('pagehide',()=>{T.dirtyR=true;flushR(true)});
 
 /* ======================= DATA + ADMIN ======================= */
 const use=n=>window.claude&&claude.use?claude.use(n).catch(()=>null):Promise.resolve(null);
@@ -1072,7 +1079,7 @@ function route(){let h=location.hash.slice(1).toLowerCase();const dp=DEEP[h];if(
   VIEWS.forEach(v=>{const el=$('#v-'+v);if(el)el.hidden=v!==h});$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(h==='product'?'shop':h)));if(dp)render();else setAcc();
   if(ch){scrollTo(0,0);track('view',h);ga('page_view',{page_title:TITLES[h],page_location:location.href});if(h==='product'){step('product');ga('view_item',{currency:'USD',value:P(sel).p,items:parts(sel).map(k=>({item_id:k,item_name:O[k].n,price:O[k].p}))})}if(h==='admin')renderAdmin()}
   requestAnimationFrame(()=>{reveals($('#v-'+h));updBar();doGo()})}
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{document.documentElement.classList.add('nav');route()});
 /* ---------- purchase return from Stripe: https://your-domain/?paid=hg ---------- */
 const paidK=(new URLSearchParams(location.search).get('paid')||'').toLowerCase();
 if(O[paidK]){const pend=(LS.get('fs-pending')||'').split('-').filter(k=>O[k]),got=pend[0]===paidK?pend:[paidK],mark='fs-paid-'+new Date().toISOString().slice(0,10)+got.join(''),val=total(got);
