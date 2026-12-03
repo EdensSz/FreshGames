@@ -69,8 +69,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .menu a:nth-child(2){animation-delay:.04s}.menu a:nth-child(3){animation-delay:.08s}.menu a:nth-child(4){animation-delay:.12s}
 .menu p{margin-top:auto;padding-top:20px;color:var(--mut);font-size:13px}
 @keyframes fade{from{opacity:0}}@keyframes up{from{opacity:0;transform:translateY(14px)}}
-.nav .view{animation:vin .45s cubic-bezier(.2,.7,.2,1)}
-@keyframes vin{from{opacity:0;transform:translateY(12px)}}
 .pt{padding-top:calc(var(--hh) + env(safe-area-inset-top,0px) + clamp(22px,4vw,48px))}
 .rev{opacity:0;transform:translateY(20px)}
 .rev.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -367,7 +365,46 @@ code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
 .pbg .cuth{display:none}
 .pbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,22,.55) 0,rgba(10,12,22,.25) 30%,rgba(10,12,22,.55) 70%,var(--bg) 100%)}
 @media(min-width:900px){.pbg::after{background:linear-gradient(90deg,rgba(10,12,22,.35) 0,rgba(10,12,22,.15) 45%,rgba(10,12,22,.7) 100%),linear-gradient(180deg,rgba(10,12,22,.5) 0,transparent 25%,transparent 70%,var(--bg) 100%)}}
-@media(max-width:899px){.pstage .gtrack{aspect-ratio:auto;height:min(44svh,76vw)}}
+@keyframes glow{50%{transform:scale(1.08);opacity:.75}}
+.mhero,.mp,.rvp .stock{display:none}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(8,10,18,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;grid-template-rows:auto 1fr auto;padding:calc(env(safe-area-inset-top,0px) + 10px) 0 calc(env(safe-area-inset-bottom,0px) + 18px);animation:fade .25s}
+.lb .x{all:unset;cursor:pointer;justify-self:end;margin-right:14px;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center}.lb .x svg{width:20px;height:20px}
+.lbt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:center}.lbt::-webkit-scrollbar{display:none}
+.lbt figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;place-items:center;padding:0 16px;box-sizing:border-box}
+.lbt img{width:100%;max-width:640px;height:auto;max-height:72svh;object-fit:contain;border-radius:18px;background:#e6e8eb}
+.lbt figcaption{margin-top:12px;font-size:13px;color:var(--mut);text-align:center}
+.lb .gdots{display:flex;margin-top:14px}
+@media(max-width:860px){
+ .pstage{padding-top:calc(var(--hh) + env(safe-area-inset-top,0px));padding-bottom:6px}
+ .pbg{bottom:auto;height:min(80svh,680px)}
+ .pbg .hv{opacity:.5}
+ .pbg::after{background:radial-gradient(120% 70% at 50% 34%,transparent 0,rgba(10,12,22,.35) 60%),linear-gradient(180deg,rgba(10,12,22,.6) 0,rgba(10,12,22,.1) 22%,rgba(10,12,22,.25) 55%,var(--bg) 100%)}
+ .pstage .gal{display:none}
+ .mhero{display:grid;justify-items:center;gap:10px;position:relative;z-index:1;padding:2px 0 14px}
+ .mcut{all:unset;cursor:zoom-in;position:relative;display:flex;justify-content:center;align-items:center;width:100%;height:clamp(160px,31svh,300px)}
+ .mcut::before{content:"";position:absolute;left:50%;top:50%;width:min(86vw,360px);aspect-ratio:1;margin:calc(min(86vw,360px) / -2) 0 0 calc(min(86vw,360px) / -2);pointer-events:none;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 60%,transparent) 0,color-mix(in srgb,var(--acc) 16%,transparent) 42%,transparent 68%);animation:glow 5s ease-in-out infinite}
+ .mcut img{position:relative;height:100%;width:auto;max-width:66vw;object-fit:contain;filter:drop-shadow(0 24px 26px rgba(0,0,0,.6));animation:flt 5s ease-in-out infinite}
+ .mcut img+img{margin-left:-12%;animation-delay:-2.5s}.mcut.two img{max-width:46vw}
+ .mth{display:flex;gap:8px;align-items:center;position:relative;z-index:1}
+ .mth button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:11px;overflow:hidden;background:#e6e8eb;box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 6px 14px rgba(0,0,0,.4)}
+ .mth img{width:100%;height:100%;object-fit:cover;display:block}
+ .mth b{font:400 10px/1.3 var(--px);text-transform:uppercase;color:var(--fg);margin-left:4px;display:flex;align-items:center;gap:6px}.mth b svg{width:14px;height:14px;color:var(--ok)}
+ .bb{gap:14px}
+ .bb .crumb{display:none}
+ .bb .t{text-align:center;font-size:clamp(30px,8.8vw,40px)}
+ .rvp{order:1;margin-top:-6px;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;align-items:center}
+ .rvp .stock{display:flex;font-size:10px}
+ .bb .opts{order:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .bb .opt{grid-template-columns:1fr;justify-items:center;text-align:center;gap:3px;padding:10px 4px;min-height:64px;align-content:center}
+ .bb .opt i,.bb .opt small{display:none}
+ .bb .opt span{font-size:14px;line-height:1.15}
+ .bb .opt b{font-size:15px;text-align:center}.bb .opt b s{display:inline;margin-right:5px}
+ .bb .opt .save{display:table;margin:4px auto 0;font-size:8px;padding:3px 6px}
+ .bb .prow{display:none}
+ .bb .btn.w{order:3}.mp{display:inline;margin-left:-3px}
+ .bb .deal{order:4;text-align:center;margin-top:-4px}
+ .bb .eta{order:5}.bb .lead{order:6}.bb .sm{order:7}.bb .trust{order:8}
+}
 </style>
 
 <header class="hdr" id="hdr"><div class="hin">
@@ -439,7 +476,7 @@ code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
 
 <main class="view" id="v-product" hidden>
   <section class="pstage"><div class="pbg" aria-hidden="true"><div class="hv" id="hv2"><picture class="hvp"><source media="(min-width: 861px)" srcset="media/poster-d.webp"><img src="media/poster-m.webp" alt="" width="720" height="796" decoding="async" loading="lazy"></picture><div class="cuth" id="cuth"></div></div></div><div class="hc" id="phc" hidden></div>
-  <div class="wrap"><div class="pdp"><div class="gal" id="gal"></div><div class="bb" id="bb"></div></div></div></section>
+  <div class="wrap"><div class="mhero" id="mhero"></div><div class="pdp"><div class="gal" id="gal"></div><div class="bb" id="bb"></div></div></div></section>
   <section class="wrap" style="padding-top:clamp(40px,7vw,80px)"><div class="sechead"><p class="k">Also on the shelf</p><h2 class="h s">Add a second game, <em>pay less.</em></h2></div><div class="more" id="more"></div></section>
   <section class="sec wrap" id="realph">
     <div class="sechead" data-r><p class="k">Up close</p><h2 class="h s">What an original <em>looks like.</em></h2><p class="lead">Label, shell and contacts, and what to check on each.</p></div>
@@ -727,13 +764,15 @@ function render(){
   const gt=$('#gt');gt.addEventListener('scroll',()=>{const i=Math.round(gt.scrollLeft/gt.clientWidth);$$('.gdots i').forEach((d,j)=>d.classList.toggle('on',j===i));$$('.gth button').forEach((b,j)=>b.setAttribute('aria-current',j===i))},{passive:true});
   gt.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();gt.scrollBy({left:(e.key==='ArrowRight'?1:-1)*gt.clientWidth,behavior:'smooth'})}});
   const two=!!PACK[sel];
-  $('#bb').innerHTML=`<p class="crumb"><a href="#home">Home</a> / <a href="#shop">Shop</a> / ${f.kick}</p><h1 class="t">${o.n}</h1><p><button class="rvl" data-go=".rvw">${rvLabel()}</button></p>
+  $('#mhero').innerHTML=`<button class="mcut ${two?'two':''}" data-lb="0" aria-label="See the real photos">${parts(sel).map(k=>`<img src="${O[k].cut}" alt="${O[k].n} cartridge" width="900" height="900" fetchpriority="high">`).join('')}</button><div class="mth">${g.map((n,i)=>`<button data-lb="${i}" aria-label="${GA(n)}"><img src="media/${n}.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></button>`).join('')}<b>${I.check}Real<br>photos</b></div>`;
+  render.gal=g.map(n=>[n,GA(n)]);
+  $('#bb').innerHTML=`<p class="crumb"><a href="#home">Home</a> / <a href="#shop">Shop</a> / ${f.kick}</p><h1 class="t">${o.n}</h1><p class="rvp"><button class="rvl" data-go=".rvw">${rvLabel()}</button><span class="stock ${out?'out':''}">${stockLabel(sel)}</span></p>
   <p class="lead">Original US Nintendo DS ${two?'cartridges':'cartridge'}, tested on our own consoles and restored by hand. ${f.lock?'Plays on DS and DS Lite, and on DSi, 3DS and 2DS consoles from the Americas.':'Plays on any DS or 3DS family console.'}</p>
   <div class="opts" role="group" aria-label="Choose your version">${opts.map(k=>{const x=P(k);return `<button class="opt" data-o="${k}" aria-pressed="${k===sel}"><i></i><span>${PACK[k]?`Both versions<span class="save">Save $${x.was-x.p}</span>`:x.s}<small>${x.d} · ${stockLabel(k)}</small></span><b>${x.was?`<s>$${x.was}</s>`:''}$${x.p}</b></button>`}).join('')}</div>
   <div class="prow"><span class="price num">$${o.p}</span><span class="stock ${out?'out':''}">${out?'':lives(sel)}${stockLabel(sel)}</span></div>
   ${o.up?`<p class="deal">$${o.up} instead of $${o.p} when you add it to another game</p>`:''}
   <p class="sm"><b style="color:var(--fg)">Why this price.</b> ${f.why}</p>
-  <button class="btn w" data-add="${sel}" data-main ${out?'disabled':''}>${out?'Sold out':'Add to bag'}</button>
+  <button class="btn w" data-add="${sel}" data-main ${out?'disabled':''}>${out?'Sold out':`Add to bag<span class="mp">· $${o.p}</span>`}</button>
   <div class="eta">${I.truck}<div><b>Free shipping. Arrives ${eta()}.</b><small>Order today. Tracking is emailed the moment it ships.</small></div></div>
   <ul class="trust"><li>${I.check}Booted, saved and reloaded on our own DS</li><li>${I.check}Free shipping, duties and customs paid</li><li>${I.check}All sales are final: no returns or refunds</li><li>${I.check}Secure checkout with Stripe. We never see your card.</li><li>${I.check}Ships in a hard case inside a padded mailer</li></ul>`;
   $('#phc').innerHTML=`<div><p class="k">${f.kick} · Nintendo DS</p><h1 class="h" style="margin-top:10px">${o.n}</h1></div><div class="r"><span class="price num">$${o.p}</span><button class="btn" data-add="${sel}" ${out?'disabled':''}>${out?'Sold out':'Add to bag'}</button></div>`;
@@ -796,12 +835,19 @@ document.addEventListener('click',e=>{
   if(c('[data-back]')){coStep=false;openBag();return}
   if(m=c('[data-co2]')){LS.set('fs-pending',bag.join('-'));track('checkout','to stripe');flush();if(m.hasAttribute('data-nolink'))$('#conote').textContent='Checkout is not connected yet.';return}
   if(m=c('[data-co]')){step('checkout');track('checkout',bag.join('+'));ga('begin_checkout',{currency:'USD',value:total(bag),items:gaItems()});LS.set('fs-pending',bag.join('-'));flush();if(bag.length>1){coStep=true;openBag();return}if(m.hasAttribute('data-nolink'))$('#conote').textContent='Checkout is not connected yet.';return}
+  if(m=c('[data-lb]')){openLb(+m.dataset.lb);return}
+  if(c('[data-lbx]')||t.classList.contains('lbt')||t.tagName==='FIGURE'&&c('.lb')){closeLb();return}
   if(m=c('[data-g]')){const g=$('#gt');g.scrollBy({left:+m.dataset.g*g.clientWidth,behavior:'smooth'});return}
   if(m=c('[data-gi]')){const g=$('#gt');g.scrollTo({left:+m.dataset.gi*g.clientWidth,behavior:'smooth'});return}
   if(m=c('[data-con]')){const x=CONS[+m.dataset.con];$$('.chip').forEach(b=>b.setAttribute('aria-pressed',b===m));
     const lk=FAM[P(sel).fam].lock&&x[2];$('#ans').innerHTML=`<div class="ans ${x[1]?'y':'n'}">${x[1]?I.check:I.x}<div><b>${x[1]?`Yes. It plays on your ${x[0]}${lk?', if it is a console from the Americas':''}.`:`No. It won't fit a ${x[0]}.`}</b><span>${!x[1]?'These are Nintendo DS cartridges. They need a DS, DSi, 3DS or 2DS family console.':lk?'The Black and White games are region-locked on DSi, 3DS and 2DS systems: a US cartridge needs a console sold in the US, Canada or Latin America.':'Slide it into the DS game slot and start a new game. A console from any country works.'}</span></div></div>`;return}
 });
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeBag();menu(false);closeChat()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeBag();menu(false);closeChat();closeLb()}});
+function openLb(i){const g=render.gal||[];if(!g.length)return;closeLb();const d=document.createElement('div');d.className='lb';d.id='lb';d.setAttribute('role','dialog');d.setAttribute('aria-label','Real photos');
+  d.innerHTML=`<button class="x" data-lbx aria-label="Close">${I.x}</button><div class="lbt">${g.map(x=>`<figure><img src="media/${x[0]}.webp" alt="${x[1]}" width="1200" height="1200"><figcaption>${x[1]}</figcaption></figure>`).join('')}</div><div class="gdots">${g.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>`;
+  document.body.appendChild(d);document.documentElement.style.overflow='hidden';const tr=d.querySelector('.lbt');tr.scrollLeft=i*tr.clientWidth;
+  tr.addEventListener('scroll',()=>{const k=Math.round(tr.scrollLeft/tr.clientWidth);d.querySelectorAll('.gdots i').forEach((x,j)=>x.classList.toggle('on',j===k))},{passive:true});track('photos',String(i))}
+function closeLb(){const d=$('#lb');if(d){d.remove();document.documentElement.style.overflow=''}}
 function doGo(){if(!pendingGo)return;const el=$(pendingGo);pendingGo=null;el&&setTimeout(()=>el.scrollIntoView({behavior:reduceM?'auto':'smooth'}),80)}
 
 /* ---------- messages: email required, sent to you ---------- */
@@ -1089,7 +1135,7 @@ function route(){let h=location.hash.slice(1).toLowerCase();const dp=DEEP[h];if(
   VIEWS.forEach(v=>{const el=$('#v-'+v);if(el)el.hidden=v!==h});$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(h==='product'?'shop':h)));if(dp)render();else setAcc();
   if(ch){scrollTo(0,0);track('view',h);ga('page_view',{page_title:TITLES[h],page_location:location.href});if(h==='product'){step('product');ga('view_item',{currency:'USD',value:P(sel).p,items:parts(sel).map(k=>({item_id:k,item_name:O[k].n,price:O[k].p}))})}if(h==='admin')renderAdmin()}
   requestAnimationFrame(()=>{reveals($('#v-'+h));updBar();doGo()})}
-addEventListener('hashchange',()=>{document.documentElement.classList.add('nav');route()});
+addEventListener('hashchange',()=>{closeLb();route()});
 /* ---------- purchase return from Stripe: https://your-domain/?paid=hg ---------- */
 const paidK=(new URLSearchParams(location.search).get('paid')||'').toLowerCase();
 if(O[paidK]){const pend=(LS.get('fs-pending')||'').split('-').filter(k=>O[k]),got=pend[0]===paidK?pend:[paidK],mark='fs-paid-'+new Date().toISOString().slice(0,10)+got.join(''),val=total(got);
