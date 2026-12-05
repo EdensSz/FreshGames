@@ -201,14 +201,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .gwrap{position:relative}
 .gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:20px;scrollbar-width:none;background:#e6e8eb;aspect-ratio:1}
 .gtrack::-webkit-scrollbar{display:none}
-.gtrack figure{flex:0 0 100%;margin:0;position:relative;scroll-snap-align:center}.gtrack img{width:100%;height:100%;object-fit:cover}
+.gtrack figure{flex:0 0 100%;margin:0;position:relative;scroll-snap-align:center;background:#eef0f3}.gtrack img{width:100%;height:100%;object-fit:contain}
 .gtrack .real{position:absolute;left:10px;bottom:10px}
 .garr{all:unset;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:12px;background:var(--glass);display:grid;place-items:center}
 .garr svg{width:18px;height:18px}.garr.p{left:10px}.garr.p svg{transform:rotate(180deg)}.garr.n{right:10px}
 .gth{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .gth button{all:unset;cursor:pointer;border-radius:12px;overflow:hidden;aspect-ratio:1;opacity:.55;transition:opacity .25s}
 .gth button[aria-current=true]{opacity:1;outline:2px solid var(--acc);outline-offset:2px}
-.gth img{width:100%;height:100%;object-fit:cover}
+.gth button{background:#eef0f3}.gth img{width:100%;height:100%;object-fit:contain}
 .gdots{display:none;justify-content:center;gap:6px}.gdots i{width:7px;height:7px;background:var(--dim);transition:.25s}.gdots i.on{width:20px;background:var(--acc)}
 .bb{display:grid;gap:15px}
 .bb .t{font:700 clamp(30px,4.2vw,46px)/1.02 var(--disp);letter-spacing:-.03em}
@@ -234,7 +234,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .note{font-size:13px;color:var(--warn);text-align:center}.note:empty{display:none}
 @media(max-width:860px){.pdp{grid-template-columns:1fr}.gal{position:static;margin-inline:calc(-1 * var(--gl)) calc(-1 * var(--gr))}.gtrack{border-radius:0}.gth,.garr{display:none}.gdots{display:flex}.prow .price{font-size:44px}}
 .anat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.anat figure{margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1;background:#e6e8eb}.anat img{width:100%;height:100%;object-fit:cover}
+.anat figure{margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1;background:#eef0f3}.anat img{width:100%;height:100%;object-fit:contain}
 .pin,.legend li::before{width:26px;height:26px;border-radius:7px;background:#10131c;color:#fff;font:400 12px/1 var(--px);display:grid;place-items:center}
 .pin{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(255,255,255,.8);animation:pin 2.400s infinite}
 @keyframes pin{50%{box-shadow:0 0 0 9px rgba(255,255,255,.2)}}
@@ -278,6 +278,22 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dbody{flex:1 1 auto;min-height:0;overflow:auto;display:grid;gap:14px;align-content:start;overscroll-behavior:contain;margin:0 -4px;padding:0 4px}
 .dfoot{display:grid;gap:12px;flex:none;padding-top:4px}
 @media(max-width:640px){.drawer{overflow:hidden}.dfoot{gap:9px}.dfoot .sm{font-size:12px}}
+.vids{padding-top:clamp(36px,6vw,72px)}.vcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,5vw,60px);align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,40px)}
+.vbox{position:relative;width:min(300px,62vw);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
+.vbox video{width:100%;height:100%;object-fit:cover;display:block}.vsnd{all:unset;cursor:pointer;position:absolute;right:10px;bottom:10px;font:600 12px var(--sans);background:rgba(10,12,22,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:7px 12px;color:#fff}
+@media(max-width:700px){.vcard{grid-template-columns:1fr;justify-items:center;text-align:center}.vtxt .k{justify-content:center}}
+.lmcard{background:radial-gradient(90% 140% at 0 0,color-mix(in srgb,var(--acc) 22%,transparent),transparent 60%),var(--bg2);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,34px);display:grid;gap:12px}
+.lmcard h3,.lm h3{font:700 clamp(22px,3vw,30px)/1.1 var(--disp);letter-spacing:-.02em}.lmcard p,.lm p{color:var(--mut);font-size:15px}
+.lmf{display:flex;gap:10px;flex-wrap:wrap}.lmf input{flex:1 1 220px;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--fg);font:16px var(--sans);padding:14px}.lmf .btn{flex:0 0 auto}
+.lmfine{font-size:12px!important;color:var(--dim)!important}
+.lmcode{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.lmcode b{font:700 26px var(--disp);letter-spacing:.12em;color:var(--acc);background:var(--bg);border:1px dashed var(--acc);border-radius:12px;padding:10px 16px}
+.ftlm{margin-bottom:34px}
+.lm-ov{position:fixed;inset:0;z-index:55;background:rgba(3,5,12,.7);animation:fade .25s}
+.lm{position:fixed;z-index:56;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100% - 32px));background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:28px 24px 24px;display:grid;gap:14px;box-shadow:0 40px 90px rgba(0,0,0,.6);animation:fade .3s}
+.lm .x{all:unset;cursor:pointer;position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06)}.lm .x svg{width:18px;height:18px}
+.lm .cuts{display:flex;justify-content:center;margin:-4px 0 2px}.lm .cuts img{width:96px;height:auto;filter:drop-shadow(0 12px 16px rgba(0,0,0,.5))}.lm .cuts img+img{margin-left:-26px;transform:rotate(8deg)}.lm .cuts img:first-child{transform:rotate(-8deg)}
+@media(max-width:640px){.lm{top:auto;bottom:0;transform:translateX(-50%);width:100%;border-radius:24px 24px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));animation:sh .35s cubic-bezier(.2,.7,.2,1)}}
+.ordr{display:grid;gap:8px}.ordr .rowb{flex-wrap:wrap}.ordr select,.ordr input{background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--fg);font:15px var(--sans);padding:10px 12px}
 .drawer .top{display:flex;justify-content:space-between;align-items:center;font:400 12px var(--px);text-transform:uppercase}
 .item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center}
 .item img{width:72px;height:72px;border-radius:12px;object-fit:cover;background:#e6e8eb}
@@ -374,7 +390,7 @@ code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
 .lb .x{all:unset;cursor:pointer;justify-self:end;margin-right:14px;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center}.lb .x svg{width:20px;height:20px}
 .lbt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:center}.lbt::-webkit-scrollbar{display:none}
 .lbt figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;place-items:center;padding:0 16px;box-sizing:border-box}
-.lbt img{width:100%;max-width:640px;height:auto;max-height:72svh;object-fit:contain;border-radius:18px;background:#e6e8eb}
+.lbt img{width:100%;max-width:640px;height:auto;max-height:72svh;object-fit:contain;border-radius:18px;background:#eef0f3}
 .lbt figcaption{margin-top:12px;font-size:13px;color:var(--mut);text-align:center}
 .lb .gdots{display:flex;margin-top:14px}
 @media(max-width:860px){
@@ -390,7 +406,7 @@ code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
  .mcut img+img{margin-left:-12%;animation-delay:-2.5s}.mcut.two img{max-width:46vw}
  .mth{display:flex;gap:8px;align-items:center;position:relative;z-index:1}
  .mth button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:11px;overflow:hidden;background:#e6e8eb;box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 6px 14px rgba(0,0,0,.4)}
- .mth img{width:100%;height:100%;object-fit:cover;display:block}
+ .mth button{background:#eef0f3}.mth img{width:100%;height:100%;object-fit:contain;display:block}
  .mth b{font:400 10px/1.3 var(--px);text-transform:uppercase;color:var(--fg);margin-left:4px;display:flex;align-items:center;gap:6px}.mth b svg{width:14px;height:14px;color:var(--ok)}
  .bb{gap:14px}
  .bb .crumb{display:none}
@@ -416,7 +432,7 @@ code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
   <nav class="nav" id="nav"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#help">Help</a></nav>
   <button class="ib" id="bagbtn" aria-label="Open bag"><span class="t">Bag</span><b id="bagn">0</b></button>
 </div></header>
-<div id="menuRoot"></div>
+<div id="menuRoot"></div><div id="lmRoot"></div>
 
 <main class="view" id="v-home">
   <section class="hero">
@@ -480,6 +496,8 @@ code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
 <main class="view" id="v-product" hidden>
   <section class="pstage"><div class="pbg" aria-hidden="true"><div class="hv" id="hv2"><picture class="hvp"><source media="(min-width: 861px)" srcset="media/poster-d.webp"><img src="media/poster-m.webp" alt="" width="720" height="796" decoding="async" loading="lazy"></picture><div class="cuth" id="cuth"></div></div></div><div class="hc" id="phc" hidden></div>
   <div class="wrap"><div class="mhero" id="mhero"></div><div class="pdp"><div class="gal" id="gal"></div><div class="bb" id="bb"></div></div></div></section>
+  <section class="wrap vids" id="vids" hidden><div class="vcard"><div class="vtxt"><p class="k">Tested before it ships</p><h2 class="h s">Watch it <em>boot.</em></h2><p class="lead">Every cartridge goes into a real console before it gets a price tag: title screen, a fresh save, a reload.</p></div><div class="vbox"><video id="vclip" muted loop playsinline preload="none" poster="media/ss-boot.webp" aria-label="A Pokémon SoulSilver cartridge booting on a 3DS XL"><source src="media/ss-boot.mp4" type="video/mp4"></video><button class="vsnd" id="vsnd" aria-label="Turn sound on">Sound off</button></div></div></section>
+  <section class="wrap" style="padding-top:clamp(28px,5vw,56px)"><div class="lmcard" data-lm-inline></div></section>
   <section class="wrap" style="padding-top:clamp(40px,7vw,80px)"><div class="sechead"><p class="k">Also on the shelf</p><h2 class="h s">Add a second game, <em>pay less.</em></h2></div><div class="more" id="more"></div></section>
   <section class="sec wrap" id="realph">
     <div class="sechead" data-r><p class="k">Up close</p><h2 class="h s">What an original <em>looks like.</em></h2><p class="lead">Label, shell and contacts, and what to check on each.</p></div>
@@ -583,9 +601,16 @@ code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border
 <h2>Changes</h2><p>We will post any change to this policy on this page.</p></div></div></main>
 
 
+<main class="view pt" id="v-review" hidden><div class="wrap story" style="max-width:640px">
+  <div class="sechead"><p class="k">Your review</p><h1 class="h s">How is it <em>playing?</em></h1><p class="lead">Thanks for buying from us. Tell other players how it went. Reviews appear on the site once we have checked the order.</p></div>
+  <form class="form card" id="rqf"><label>Your first name<input name="name" required maxlength="60" autocomplete="given-name"></label><label>Where you are (optional)<input name="where" maxlength="60" placeholder="City, State"></label>
+  <label>Your game<select name="item"><option>HeartGold</option><option>SoulSilver</option><option>Black</option><option>White</option><option>Black 2</option><option>White 2</option></select></label>
+  <label>Rating<select name="stars"><option value="5">★★★★★  5</option><option value="4">★★★★  4</option><option value="3">★★★  3</option><option value="2">★★  2</option><option value="1">★  1</option></select></label>
+  <label>Your review<textarea name="text" required minlength="10" maxlength="1200" rows="5"></textarea></label><label>Email used for your order<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+  <button class="btn w" type="submit">Send my review</button><p class="note" id="rqmsg"></p></form></div></main>
 <main class="view pt" id="v-admin" hidden><div class="wrap adm" id="adm"></div></main>
 
-<footer class="ft"><div class="wrap">
+<footer class="ft"><div class="wrap"><div class="lmcard ftlm" data-lm-inline></div>
   <div class="ftg">
     <div><a class="logo" href="#home" style="display:inline-flex">FRESH SAVE</a><p style="margin-top:10px;max-width:30em">Original Pokémon cartridges for Nintendo DS, hunted, tested and restored by hand.</p><p style="margin-top:8px" id="ftmail"></p></div>
     <div><b>Shop</b><a href="#heartgold">HeartGold</a><a href="#soulsilver">SoulSilver</a><a href="#black">Black</a><a href="#white">White</a><a href="#black2">Black 2</a><a href="#white2">White 2</a></div>
@@ -626,17 +651,17 @@ const ADMIN_HASH='';                   // 5. Optional. SHA-256 of your admin pas
    To add a game (Black 2, White 2…): add it here, add its family below, add STOCK and STRIPE entries,
    and drop its photos in media/ as KEY-front.webp, KEY-cut.webp, KEY-angle.webp, KEY-back.webp, KEY-light.webp. */
 const O={
-  hg:{slug:'heartgold',fam:'johto',n:'Pokémon HeartGold',s:'HeartGold',p:89,id:'NTR-IPKE-USA',tag:'Ho-Oh on the cover. The warm one.',c:'#ffb84d',cs:'#a86a10',gal:['hg-front','hg-back','light','pair-front']},
-  ss:{slug:'soulsilver',fam:'johto',n:'Pokémon SoulSilver',s:'SoulSilver',p:89,id:'NTR-IPGE-USA',tag:'Lugia on the cover. The deep one.',c:'#93c2ff',cs:'#3f6fae',gal:['ss-front','ss-back','light','pair-front']},
+  hg:{slug:'heartgold',fam:'johto',n:'Pokémon HeartGold',s:'HeartGold',p:89,id:'NTR-IPKE-USA',tag:'Ho-Oh on the cover. The warm one.',c:'#ffb84d',cs:'#a86a10',gal:['hg-front','hg-back','pair-back','light','pair-front']},
+  ss:{slug:'soulsilver',fam:'johto',n:'Pokémon SoulSilver',s:'SoulSilver',p:89,id:'NTR-IPGE-USA',tag:'Lugia on the cover. The deep one.',c:'#93c2ff',cs:'#3f6fae',gal:['ss-front','ss-back','pair-back','light','pair-front']},
   b:{slug:'black',fam:'unova',n:'Pokémon Black',s:'Black',p:139,up:100,id:'TWL-IRBO-USA',tag:'Reshiram on the cover. Black City awaits.',c:'#c0adff',cs:'#5b48ad'},
   w:{slug:'white',fam:'unova',n:'Pokémon White',s:'White',p:139,up:100,id:'TWL-IRAO-USA',tag:'Zekrom on the cover. White Forest awaits.',c:'#8fe6dc',cs:'#2f8a80'},
   b2:{slug:'black2',fam:'unova2',n:'Pokémon Black 2',s:'Black 2',p:149,up:110,id:'TWL-IREO-USA',tag:'Black Kyurem on the cover. Unlocks Challenge Mode.',c:'#74b9ff',cs:'#2a63a8'},
   w2:{slug:'white2',fam:'unova2',n:'Pokémon White 2',s:'White 2',p:149,up:110,id:'TWL-IRDO-USA',tag:'White Kyurem on the cover. Unlocks Easy Mode.',c:'#ff9d7c',cs:'#b04a2c'}
 };
 const FAM={
-  johto:{name:'HeartGold & SoulSilver',kick:'Johto · 2010',line:'The 2010 return to Johto. Two regions, 16 badges, your Pokémon walking behind you.',keys:['hg','ss'],pack:'both',pair:170,video:true,why:'Out of production since 2010 and impossible to reprint. Working originals with a clean label get harder to find every year, while most cheap listings are reproductions.',rel:'March 14, 2010',
+  johto:{name:'HeartGold & SoulSilver',kick:'Johto · 2010',line:'The 2010 return to Johto. Two regions, 16 badges, your Pokémon walking behind you.',keys:['hg','ss'],pack:'both',pair:170,video:true,clip:true,why:'Out of production since 2010 and impossible to reprint. Working originals with a clean label get harder to find every year, while most cheap listings are reproductions.',rel:'March 14, 2010',
     region:'NTSC-U/C (USA). Region-free: plays on consoles from any country.',lock:false,not:'Original box, manual, Pokéwalker',
-    anat:[{img:'ss-front',alt:'Front of a Pokémon SoulSilver cartridge',pins:[[30.5,29],[79,59.5],[40.5,67.3]]},{img:'ss-back',alt:'Back of the cartridge with its gold contacts',pins:[[20,44],[78,51],[82,71]]}],
+    anat:[{img:'ss-front',alt:'Front of a Pokémon SoulSilver cartridge',pins:[[30.5,29],[79,59.5],[40.5,67.3]]},{img:'ss-back',alt:'Back of the cartridge with its gold contacts',pins:[[69,47.5],[33,52.8],[50,85]]}],
     legend:[['The label','Sharp print, with the Nintendo DS logo and the ESRB rating where they belong.'],['Official Nintendo Seal','The gold seal sits at the bottom right of the label.'],['Game ID','NTR-IPGE-USA for SoulSilver. HeartGold reads NTR-IPKE-USA.'],['Shell stamp','NTR-031 is the infrared shell these games shipped in. Ordinary DS games say NTR-005.'],['Factory code','Pressed into the plastic. On SoulSilver it begins with the same four letters as the game ID: IPGE.'],['Gold contacts','Cleaned with isopropyl alcohol before the cartridge ships.']],
     vs:[['Cover legend','Ho-Oh, met first in the story','Lugia, met first in the story'],['The other legend','Lugia, later in Kanto','Ho-Oh, later in Kanto'],['Only in this version','Growlithe, Mankey, Spinarak, Gligar, Mantine, Phanpy','Vulpix, Meowth, Ledyba, Teddiursa, Delibird, Skarmory'],['Late-game legend','Kyogre','Groudon'],['Game ID on the label','NTR-IPKE-USA','NTR-IPGE-USA'],['Everything else','Identical: both regions, all 16 badges, your lead Pokémon walking behind you.']]},
   unova:{name:'Black & White',kick:'Unova · 2011',line:'A brand-new region and 156 new Pokémon. The generation that started from zero.',keys:['b','w'],pack:'bw',why:'Out of production for over a decade. Verified originals are thinning out while reproductions multiply, and prices follow.',rel:'March 6, 2011',
@@ -780,6 +805,7 @@ function render(){
   <div class="eta">${I.truck}<div><b>Free shipping. Arrives ${eta()}.</b><small>Order today. Tracking is emailed the moment it ships.</small></div></div>
   <ul class="trust"><li>${I.check}Booted, saved and reloaded on our own DS</li><li>${I.check}Free shipping, duties and customs paid</li><li>${I.check}Doesn't boot? Send it back within 7 days for a full refund</li><li>${I.check}Secure checkout with Stripe. We never see your card.</li><li>${I.check}Ships in a hard case inside a padded mailer</li></ul>`;
   $('#phc').innerHTML=`<div><p class="k">${f.kick} · Nintendo DS</p><h1 class="h" style="margin-top:10px">${o.n}</h1></div><div class="r"><span class="price num">$${o.p}</span><button class="btn" data-add="${sel}" ${out?'disabled':''}>${out?'Sold out':'Add to bag'}</button></div>`;
+  $('#vids').hidden=!f.clip;
   const hv=$('#hv2');hv.classList.toggle('cut',!f.video);$('#cuth').innerHTML=f.video?'':parts(sel).map(g=>`<img src="${O[g].cut}" alt="" width="900" height="900" loading="lazy" decoding="async">`).join('');
   if(pv){if(!f.video)pv.pause();else if(view==='product'){pv.play().catch(()=>{});if(pv.duration&&render.last!==sel)try{pv.currentTime=sel==='ss'?pv.duration*.5:0}catch(e){}}}render.last=sel;
   $('#spec').innerHTML=[['Game',o.n],['Platform','Nintendo DS'],['Region',f.region],['Game ID',o.id],['Language','English'],['Released',f.rel+' in North America'],['Save','One file, on flash memory. No battery.'],['Condition','Pre-owned, tested, cleaned, save reset'],['Included',`${two?'Two cartridges':'One cartridge'} in a hard protective case`],['Not included',f.not]].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('');
@@ -812,7 +838,7 @@ function openBag(){
     <div style="margin-top:auto;display:grid;gap:10px">${link?`<a class="btn w" href="${esc(link)}" data-co2>${I.lock}Continue to payment</a>`:`<button class="btn w" data-co2 data-nolink>${I.lock}Continue to payment</button>`}<p class="note" id="conote"></p><button class="rm" data-back style="justify-self:center">Back to my bag</button></div>`
   :`<div class="dbody">${bag.map((k,i)=>`<div class="item"><img src="${O[k].img}" alt=""><div><b>${O[k].n}</b><small>${O[k].d} · tested, save reset</small><button class="rm" data-rm="${k}">Remove</button></div><b class="num">${ln[i]<O[k].p?`<s style="font:400 12px var(--sans);color:var(--dim);margin-right:5px">$${O[k].p}</s>`:''}$${ln[i]}</b></div>`).join('')}
   ${ups.length?`<p class="uph">Add another game${ups.some(u=>u.d<O[u.k].p)?' and pay less':''}</p><div class="ups">${ups.map(u=>`<div class="up"><img src="${O[u.k].img}" alt=""><div><b>Add ${O[u.k].s} for $${u.d}</b><span>${u.d<O[u.k].p?`Instead of $${O[u.k].p}`:O[u.k].tag.split('.')[0]}</span></div><button data-up="${u.k}" aria-label="Add ${O[u.k].n}">Add</button></div>`).join('')}</div>`:''}</div>
-  <div class="dfoot">${lst>tot?`<div class="dline"><span>You save</span><span class="num">−$${lst-tot}</span></div>`:''}<div class="tot"><span>Total</span><span class="num">$${tot}</span></div><p class="sm">Free tracked shipping · arrives ${eta()}</p>
+  <div class="dfoot">${lst>tot?`<div class="dline"><span>You save</span><span class="num">−$${lst-tot}</span></div>`:''}<div class="tot"><span>Total</span><span class="num">$${tot}</span></div><p class="sm">Free tracked shipping · arrives ${eta()}</p>${LMCODE&&LS.get('fs-sub')?`<p class="sm" style="color:var(--ok)">Your $10 code <b>${LMCODE}</b>: enter it on the payment page.</p>`:''}
   ${link&&!ex.length?`<a class="btn w" href="${esc(link)}" data-co>${I.lock}Secure checkout</a>`:`<button class="btn w" data-co ${link?'':'data-nolink'}>${I.lock}Secure checkout</button>`}<p class="note" id="conote"></p>
   <div class="pay"><span>${I.check}Stripe secure payment</span><span>${I.check}Free shipping, duties paid</span><span>${I.check}7-day boot guarantee</span></div></div>`}</aside>`;
   updBar()}
@@ -1076,8 +1102,20 @@ function insightsHTML(){
 function msgsHTML(){if(!HASLOG())return `<div class="card"><b>Messages arrive in your inbox</b><p class="sm">On the live site, chat and contact messages are emailed to you through <code>FORM_ENDPOINT</code>. Reply from your mailbox.</p></div>`;
   if(!admMsgs)return `<div class="card"><b>Messages</b><p class="sm">${DB?'Preview inbox for messages sent while the shop is opened on claude.ai.':'Every chat and contact message, also emailed to you. Reply from your mailbox.'}</p><div class="rowb"><button class="btn" data-adm="msgs">Load messages</button><span class="sm">${esc(admMsg)}</span></div></div>`;
   return `<div class="rowb"><button class="mini" data-adm="msgs">Refresh</button></div>${admMsgs.length?admMsgs.map(m=>`<div class="card"><div class="rowb"><b>${esc(m.email||'')}</b><span class="sm">${new Date(m.at||0).toLocaleString('en-US')} · ${esc(m.source||'')} · ${esc(m.page||'')}</span></div><p>${esc(m.message||'')}</p></div>`).join(''):'<div class="card"><b>No messages yet.</b></div>'}`}
+let admOrders=null,admPend=null;
+const CARRIERS=[['laposte','La Poste'],['colissimo','Colissimo'],['usps','USPS'],['ups','UPS'],['dhl','DHL']];
+function shipForm(o,i){return `<div class="rowb"><select data-oc="${i}" aria-label="Carrier">${CARRIERS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</select><input data-ot="${i}" placeholder="Paste the tracking number" aria-label="Tracking number" style="flex:1;min-width:180px"><button class="btn" data-adm="ship" data-i="${i}" style="min-height:42px;padding:0 16px">Send to the customer</button></div>`}
+function ordersHTML(){if(!LIVEADM())return `<div class="card"><b>Orders</b><p class="sm">Available on the live site.</p></div>`;
+  const help=`<p class="sm">Paste the tracking number and press <b>Send</b>: the customer gets a branded email with a button to track the parcel. 14 days later they are asked for a review automatically.</p>`;
+  if(!admOrders)return `<div class="card"><b>Orders</b>${help}<div class="rowb"><button class="btn" data-adm="orders">Load the orders</button></div><p class="note">${esc(admMsg)}</p></div>`;
+  const list=admOrders.orders||[];
+  return `<div class="rowb"><button class="mini" data-adm="orders">Refresh</button>${admPend?`<span class="sm">${admPend.subs} email subscriber${admPend.subs===1?'':'s'}</span>`:''}</div><p class="note">${esc(admMsg)}</p>${help}
+  ${admOrders.stripe?list.filter(o=>o.email).map((o,i)=>`<div class="card ordr"><div class="rowb"><b>${esc(o.name||o.email)}</b><span class="sm">${new Date(o.created).toLocaleString()} · ${o.currency} ${o.total}</span></div><p class="sm">${esc(o.items)}<br>${esc(o.email)}<br>${esc(o.address)}</p>${o.shipped?`<p class="sm" style="color:var(--ok)">Shipped ${new Date(o.shipped.shipped).toLocaleDateString()} · ${esc(o.shipped.carrier)} ${esc(o.shipped.tracking)}</p>`:shipForm(o,i)}</div>`).join('')||'<p class="sm">No paid orders yet.</p>'
+  :`<div class="card ordr"><b>Send a tracking number</b><p class="sm">Copy the customer's email and name from the payment in Stripe. To list orders here automatically, add a Stripe key (see the setup notes).</p><div class="rowb"><input data-om="email" type="email" placeholder="Customer email" style="flex:1;min-width:200px"><input data-om="name" placeholder="Customer name" style="flex:1;min-width:160px"><input data-om="item" placeholder="Pokémon HeartGold" style="flex:1;min-width:160px"></div>${shipForm({},-1)}</div>${list.length?`<div class="card"><b>Already sent</b>${list.map(o=>`<p class="sm">${esc(o.id)} · ${esc(o.shipped.carrier)} ${esc(o.shipped.tracking)}</p>`).join('')}</div>`:''}`}`}
+function pendingHTML(){if(!LIVEADM())return '';if(!admPend)return `<div class="card"><b>Reviews sent by customers</b><p class="sm">Customers can leave a review at <code>freshsavegame.com/#review</code>. They wait here until you approve them.</p><div class="rowb"><button class="mini" data-adm="pend">Show them</button></div></div>`;
+  return `<div class="card"><b>Reviews sent by customers (${admPend.pending.length})</b>${admPend.pending.map((x,i)=>`<div>${reviewHTML({name:x.name,where:x.where,stars:x.stars,item:x.item,text:x.text,date:new Date(x.at).toISOString().slice(0,10)})}<p class="sm">${esc(x.email||'no email')}</p><div class="rowb"><button class="mini" data-adm="pok" data-i="${i}">Approve</button><button class="mini d" data-adm="pno" data-i="${i}">Reject</button></div></div>`).join('')||'<p class="sm">Nothing waiting.</p>'}</div>`}
 function reviewsHTML(){const r=editing!=null?RV[editing]||{}:{},today=new Date().toISOString().slice(0,10);
-  return `<div class="card"><b>${editing!=null?'Edit the review':'Add a customer review'}</b><p class="sm">For reviews real buyers sent you by email, message or on another marketplace. Copy their words as they wrote them.</p>
+  return `${pendingHTML()}<div class="card"><b>${editing!=null?'Edit the review':'Add a customer review'}</b><p class="sm">For reviews real buyers sent you by email, message or on another marketplace. Copy their words as they wrote them.</p>
   <form class="form" id="rvf"><label>Customer name<input id="rv-name" required maxlength="60" value="${esc(r.name||'')}"></label><label>Where they live (optional)<input id="rv-where" maxlength="60" value="${esc(r.where||'')}"></label>
   <label>Date of the review<input id="rv-date" type="date" required value="${esc(r.date||today)}"></label><label>Rating<select id="rv-stars">${[5,4,3,2,1].map(n=>`<option value="${n}" ${+r.stars===n?'selected':''}>${n} star${n>1?'s':''}</option>`).join('')}</select></label>
   <label>What they bought<select id="rv-item">${[...KEYS.map(k=>O[k].s),'HeartGold + SoulSilver','Two games'].map(n=>`<option ${r.item===n?'selected':''}>${n}</option>`).join('')}</select></label><label>Where it was left (optional)<input id="rv-source" maxlength="40" placeholder="Email, eBay, Instagram…" value="${esc(r.source||'')}"></label>
@@ -1093,8 +1131,8 @@ const tally=(a,f)=>{const o={};a.forEach(x=>{const k=f(x)||'unknown';o[k]=(o[k]|
 const tb2=(rows,n)=>rows.slice(0,n).map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]}</td></tr>`).join('')||'<tr><td>Nothing yet.</td></tr>';
 function renderAdmin(){const el=$('#adm');
   if(!isAdmin&&!unlocked){el.innerHTML=`<div class="sechead"><p class="k">Admin</p><h1 class="h s">Owner access only.</h1>${ADMIN_HASH||TRACK_ENDPOINT?`<form class="rowb" id="pwf"><input class="inp" id="pw" type="password" placeholder="Password" style="max-width:260px;margin:0" aria-label="Admin password"><button class="btn">Unlock</button><span class="sm" id="pw-msg"></span></form>`:'<p class="lead">Nothing to see here.</p>'}<a class="lnk" href="#home" style="justify-self:start">Back to the shop</a></div>`;return}
-  const tabs=[['setup','Setup'],['insights','Visits'],['msgs','Messages'],['reviews','Reviews']];
-  el.innerHTML=`<div class="sechead"><p class="k">Admin</p><h1 class="h s">Behind the counter.</h1></div><div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" data-adm="tab" data-t="${t[0]}" aria-selected="${admTab===t[0]}">${t[1]}</button>`).join('')}</div>${admTab==='setup'?setupHTML():admTab==='insights'?insightsHTML():admTab==='msgs'?msgsHTML():reviewsHTML()}`}
+  const tabs=[['setup','Setup'],['insights','Visits'],['orders','Orders'],['msgs','Messages'],['reviews','Reviews']];
+  el.innerHTML=`<div class="sechead"><p class="k">Admin</p><h1 class="h s">Behind the counter.</h1></div><div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" data-adm="tab" data-t="${t[0]}" aria-selected="${admTab===t[0]}">${t[1]}</button>`).join('')}</div>${admTab==='setup'?setupHTML():admTab==='insights'?insightsHTML():admTab==='orders'?ordersHTML():admTab==='msgs'?msgsHTML():reviewsHTML()}`}
 $('#adm').addEventListener('click',async e=>{const b=e.target.closest('[data-adm]'),row=e.target.closest('tr[data-s]');
   if(row){admOpen=admOpen===row.dataset.s?null:row.dataset.s;renderAdmin();return}if(!b)return;const a=b.dataset.adm,i=+b.dataset.i;
   if(a==='tab'){admTab=b.dataset.t;admMsg='';renderAdmin()}
@@ -1103,6 +1141,12 @@ $('#adm').addEventListener('click',async e=>{const b=e.target.closest('[data-adm
   else if(a==='load'){admMsg='Loading…';renderAdmin();try{admData=(await loadSub('ev','s')).sort((x,y)=>(y.start||0)-(x.start||0));admMsg=''}catch(_){admMsg='Could not load. Try again.'}renderAdmin()}
   else if(a==='msgs'){admMsg='Loading…';renderAdmin();try{admMsgs=(await loadSub('msgs','m')).sort((x,y)=>(y.at||0)-(x.at||0));admMsg=''}catch(_){admMsg='Could not load. Try again.'}renderAdmin()}
   else if(a==='me'){hideMe=!hideMe;renderAdmin()}
+  else if(a==='orders'){admMsg='Loading…';renderAdmin();try{const [r,q]=await Promise.all([api({a:'orders',k:admKey}),api({a:'pend',k:admKey})]);if(!r.ok)throw 0;admOrders=r;admPend=q.ok?q:null;admMsg=''}catch(_){admMsg='Could not load the orders. Check the Stripe key, or try again.'}renderAdmin()}
+  else if(a==='ship'){const box=b.closest('.ordr'),o=i>=0?(admOrders.orders||[]).filter(x=>x.email)[i]:{email:box.querySelector('[data-om=email]').value.trim(),name:box.querySelector('[data-om=name]').value.trim(),item:box.querySelector('[data-om=item]').value.trim()};
+    const tr=box.querySelector('[data-ot]').value.trim(),ca=box.querySelector('[data-oc]').value;if(!okMail(o.email||'')||tr.length<6){admMsg='Check the email and the tracking number.';renderAdmin();return}
+    b.textContent='Sending…';try{const r=await api({a:'ship',k:admKey,id:o.id,email:o.email,name:o.name,item:(o.items||o.item||'cartridge').replace(/\s*\(Nintendo DS, original US cartridge\)/g,''),carrier:ca,tracking:tr});admMsg=r.ok?'Sent to '+o.email+'.':'Could not send. Check the tracking number.';if(r.ok){const q=await api({a:'orders',k:admKey});if(q.ok)admOrders=q}}catch(_){admMsg='Could not send. Try again.'}renderAdmin()}
+  else if(a==='pend'){try{const q=await api({a:'pend',k:admKey});if(q.ok)admPend=q}catch(_){}renderAdmin()}
+  else if(a==='pok'||a==='pno'){const x=admPend.pending[i];try{await api({a:'pendset',k:admKey,row:x.row,status:a==='pok'?'approved':'rejected'});if(a==='pok'){RV.unshift({name:x.name,where:x.where,date:new Date(x.at).toISOString().slice(0,10),stars:x.stars,item:x.item,source:'Verified buyer',text:x.text,photos:[]});admMsg='Approved. Press Publish below to put it live.'}admPend.pending.splice(i,1)}catch(_){admMsg='Could not update.'}renderAdmin()}
   else if(a==='wipe'){if(admMsg!=='sure'){admMsg='sure';renderAdmin();return}try{if(LIVEADM())await api({a:'wipe',k:admKey});else for(const s of admData||[])await DB.doc('ev/'+s.u+'/s/'+s.id).delete();admData=[]}catch(_){}admMsg='';renderAdmin()}
   else if(a==='hash'){const v=$('#pw-new').value;if(v.length<6){$('#pw-out').textContent='Use at least 6 characters.';return}$('#pw-out').textContent=await sha(v)}
   else if(a==='edit'){editing=i;renderAdmin();scrollTo({top:0})}
@@ -1132,8 +1176,8 @@ const io='IntersectionObserver'in window&&!reduceM?new IntersectionObserver(es=>
 function cu(el){const to=+el.dataset.n,from=+(el.dataset.from||0),t0=performance.now();if(to===from)return;const st=t=>{const k=Math.min(1,(t-t0)/1000),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 function reveals(v){if(!io)return;v.querySelectorAll('[data-r]:not(.rev)').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.92){el.classList.add('rev');io.observe(el)}})}
 /* ---------- router ---------- */
-const VIEWS=['home','shop','product','story','help','thanks','shipping','returns','terms','privacy','admin'];
-const TITLES={home:BRAND,shop:'Shop',product:'Product',story:'Our story',help:'Help',thanks:'Order confirmed',shipping:'Shipping policy',returns:'Returns policy',terms:'Terms of sale',privacy:'Privacy policy',admin:'Admin'};
+const VIEWS=['home','shop','product','story','help','thanks','shipping','returns','terms','privacy','review','admin'];
+const TITLES={review:'Leave a review',home:BRAND,shop:'Shop',product:'Product',story:'Our story',help:'Help',thanks:'Order confirmed',shipping:'Shipping policy',returns:'Returns policy',terms:'Terms of sale',privacy:'Privacy policy',admin:'Admin'};
 function route(){let h=location.hash.slice(1).toLowerCase();const dp=DEEP[h];if(dp){sel=dp;h='product'}if(h==='contact'){h='help';pendingGo='#contact'}if(!VIEWS.includes(h))h='home';
   const ch=h!==view||!route.done;route.done=1;view=h;
   VIEWS.forEach(v=>{const el=$('#v-'+v);if(el)el.hidden=v!==h});$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(h==='product'?'shop':h)));if(dp)render();else setAcc();
@@ -1145,7 +1189,39 @@ const paidK=(new URLSearchParams(location.search).get('paid')||'').toLowerCase()
 if(O[paidK]){const pend=(LS.get('fs-pending')||'').split('-').filter(k=>O[k]),got=pend[0]===paidK?pend:[paidK],mark='fs-paid-'+new Date().toISOString().slice(0,10)+got.join(''),val=total(got);
   if(!LS.get(mark)){LS.set(mark,'1');const tid=Date.now().toString(36),items=got.map(k=>({item_id:k,item_name:O[k].n,price:O[k].p}));ga('purchase',{transaction_id:tid,currency:'USD',value:val,items});if(ADS_ID&&ADS_PURCHASE_LABEL)gtag('event','conversion',{send_to:ADS_ID+'/'+ADS_PURCHASE_LABEL,value:val,currency:'USD',transaction_id:tid});T.val=val;step('paid');track('paid',got.join('+')+' $'+val);setTimeout(flushR,300)}
   bag=[];saveBag();LS.set('fs-pending',null);try{history.replaceState(null,'',location.pathname+'#thanks')}catch(e){location.hash='thanks'}}
+/* ---------- email capture: $10 code + free guide ---------- */
+const LMCODE='';   /* put 'WELCOME10' here once that promotion code exists in Stripe */
+const lmForm=src=>LS.get('fs-sub')?lmDone(false):`<p class="k">${LMCODE?'Free · $10 off':'Free guide'}</p><h3>${LMCODE?'Get $10 off your first cartridge.':'Get the free DS Cartridge Guide.'}</h3><p>${LMCODE?'Plus the free <b style="color:var(--fg)">DS Cartridge Guide</b> (PDF): ':'A short PDF: '}which cartridge plays on your console, what to check on a pre-owned one, and how to keep it working for decades.</p><form class="lmf" data-lmf="${src}"><input type="email" required placeholder="Your email" autocomplete="email" aria-label="Your email"><button class="btn" type="submit">${LMCODE?'Send my code':'Send me the guide'}</button></form><p class="lmfine">One email with ${LMCODE?'your code and ':''}the guide, then two short tips. Unsubscribe anytime.</p>`;
+const lmDone=fresh=>LMCODE?`<p class="k">${fresh?'Done':'Your code'}</p><h3>${fresh?'Here is your $10 off.':'Your $10 code'}</h3><div class="lmcode"><b>${LMCODE}</b><button class="mini" data-lmcopy>Copy</button></div><p>Enter it on the payment page.${fresh?' We also emailed it to you, with the DS Cartridge Guide.':''}</p>`
+  :`<p class="k">${fresh?'Done':'DS Cartridge Guide'}</p><h3>${fresh?'Check your inbox.':'Your free guide'}</h3><p>${fresh?'The DS Cartridge Guide is on its way. You can also open it right now:':'Open it any time:'}</p><p><a class="btn" href="guide/ds-cartridge-guide.pdf" target="_blank" rel="noopener">Open the guide (PDF)</a></p>`;
+function lmPaint(){$$('[data-lm-inline]').forEach(el=>{if(!el.dataset.done)el.innerHTML=lmForm(el.closest('footer')?'footer':'product')})}
+function lmOpen(src){if(LS.get('fs-sub')||$('#lmRoot').innerHTML||$('#bagRoot').innerHTML||$('#menuRoot').innerHTML||view==='admin'||view==='thanks'||view==='review'||document.querySelector('.chp'))return;
+  const t=+LS.get('fs-lm')||0;if(Date.now()-t<3*864e5)return;LS.set('fs-lm',String(Date.now()));track('lm_open',src);
+  const k=view==='product'?parts(sel):['hg','ss'];
+  $('#lmRoot').innerHTML=`<div class="lm-ov" data-lmx></div><div class="lm" role="dialog" aria-label="${LMCODE?'Get $10 off':'Get the free guide'}"><button class="x" data-lmx aria-label="Close">${I.x}</button><div class="cuts">${k.slice(0,2).map(x=>`<img src="${O[x].cut}" alt="" width="900" height="900">`).join('')}</div>${lmForm('popup')}</div>`;
+  setTimeout(()=>{const i=$('#lmRoot input');if(i&&innerWidth>640)i.focus()},300)}
+const lmClose=()=>{$('#lmRoot').innerHTML=''};
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-lmf]');if(!f)return;e.preventDefault();const em=f.querySelector('input').value.trim();if(!okMail(em)){f.querySelector('input').focus();return}
+  const src=f.dataset.lmf;LS.set('fs-sub','1');track('subscribe',src);step('lead');
+  if(REMOTE())try{fetch(TRACK_ENDPOINT,{method:'POST',mode:'no-cors',body:JSON.stringify({a:'sub',email:em,source:src,sid:T.sid})}).catch(()=>{})}catch(_){}
+  ga('generate_lead',{currency:'USD',value:LMCODE?10:1});
+  const box=f.closest('.lm,.lmcard');box.dataset.done='1';const keep=box.querySelector('.x,.cuts');box.innerHTML=(box.classList.contains('lm')?`<button class="x" data-lmx aria-label="Close">${I.x}</button>`:'')+lmDone(true);lmPaint()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-lmx]')){lmClose();return}const c=e.target.closest('[data-lmcopy]');if(c)copyText(LMCODE,c)});
+addEventListener('keydown',e=>{if(e.key==='Escape')lmClose()});
+/* when to offer it: leaving the page on a computer, or after a real look on a phone */
+{const t0=Date.now();let prodT=0,lastY=scrollY,lastT=Date.now();
+  document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<=0&&Date.now()-t0>6000)lmOpen('exit')});
+  setInterval(()=>{if(document.hidden)return;if(view==='product'){prodT+=1;if(prodT===35)lmOpen('dwell')}},1000);
+  addEventListener('scroll',()=>{const now=Date.now(),dy=lastY-scrollY,dt=now-lastT;if(dt>0&&dy>500&&dt<350&&now-t0>12000&&innerWidth<=860)lmOpen('scrollup');if(dt>350){lastY=scrollY;lastT=now}},{passive:true})}
+/* ---------- "watch it boot" clip ---------- */
+{const v=$('#vclip'),b=$('#vsnd');if(v){if('IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!SLOW&&!reduceM){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.4}).observe(v);
+  b.onclick=()=>{v.muted=!v.muted;b.textContent=v.muted?'Sound off':'Sound on';b.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off');if(v.paused)v.play().catch(()=>{});track('clip',v.muted?'mute':'sound')}}}
+/* ---------- customer review form ---------- */
+$('#rqf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));const m=$('#rqmsg');
+  if(REMOTE())try{fetch(TRACK_ENDPOINT,{method:'POST',mode:'no-cors',body:JSON.stringify({a:'rq',...d})}).catch(()=>{})}catch(_){}
+  track('review_sent',d.item);f.reset();m.style.color='var(--ok)';m.textContent='Thank you. Your review is in. It will appear on the site once we have checked it.'});
 /* ---------- boot ---------- */
+lmPaint();
 {const r0=render;render=function(){r0();renderWall()}}   /* the product page's reviews follow the game being viewed */
 render();count();route();
 }
